@@ -13,19 +13,31 @@ body{margin:0;background:#151515}
 a{color:#F8BF52}a:hover{color:#F1A117}
 .ck{cursor:pointer}
 .ck:hover{border-color:#DAA859 !important}
-.pw{position:relative;overflow:hidden;height:460px;border-radius:24px;container-type:inline-size}
-.pw-arm,.pw-rope{position:absolute;left:50%;top:-1600px;height:3200px;transform-origin:0 0;transform:rotate(0deg);animation:pwsw 3.6s ease-in-out infinite;transition:transform .9s cubic-bezier(.2,.9,.25,1)}
-.pw-arm{width:4000px;overflow:hidden}
-.pw-rope{width:0;z-index:3}
-.pw-in{position:absolute;left:-50cqw;top:1600px;width:100cqw;height:460px;transform-origin:50cqw -1600px;transform:rotate(0deg);animation:pwin 3.6s ease-in-out infinite;transition:transform .9s cubic-bezier(.2,.9,.25,1)}
-@keyframes pwsw{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
-@keyframes pwin{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-.pw-fl .pw-arm,.pw-fl .pw-rope{animation:none;transform:rotate(-9deg)}.pw-fl .pw-in{animation:none;transform:rotate(9deg)}
-.pw-fr .pw-arm,.pw-fr .pw-rope{animation:none;transform:rotate(9deg)}.pw-fr .pw-in{animation:none;transform:rotate(-9deg)}
-.pw-txt{transition:opacity .6s}.pw-fl .pw-txr{opacity:.28}.pw-fr .pw-txl{opacity:.28}
 .pw-m{display:none}
-@media (max-width:760px){.pw{display:none}.pw-m{display:grid}}
-@media (prefers-reduced-motion:reduce){.pw-arm,.pw-in,.pw-rope{animation:none}}
+@media (max-width:760px){.tug{display:none}.pw-m{display:grid}}
+.tug{position:relative;height:440px;border-radius:24px;overflow:hidden;--k:50%;--l:50%}
+.tug-side{position:absolute;top:0;bottom:0;transition:width .9s cubic-bezier(.2,.9,.25,1)}
+.tug-l{left:0;width:var(--l)}.tug-r{right:0;width:calc(100% - var(--l))}
+.tug-txt{position:absolute;top:0;bottom:96px;width:min(440px,calc(100% - 48px));box-sizing:border-box;padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:opacity .6s}
+.tug-l .tug-txt{left:0}.tug-r .tug-txt{right:0}
+.tug.tl{--l:58%}.tug.tr{--l:42%}
+.tug.tl .tug-r .tug-txt,.tug.tr .tug-l .tug-txt{opacity:.3}
+.tug-track{position:absolute;left:0;right:0;bottom:26px;height:100px;pointer-events:none;z-index:3;transform:translateX(var(--sh,0px));transition:transform .9s cubic-bezier(.2,.9,.25,1)}
+.tug.tl{--sh:-44px}.tug.tr{--sh:44px}
+.tug-cord{position:absolute;left:15%;right:15%;top:50px;height:13px;border-radius:7px;background:repeating-linear-gradient(115deg,#C9542B 0 6px,#B4482A 6px 9px,#D9653A 9px 13px);box-shadow:0 6px 10px rgba(0,0,0,.3)}
+.tug-flag{position:absolute;left:50%;top:50px;transform:translateX(-50%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.tug-k{position:absolute;top:-6px;filter:drop-shadow(4px 8px 8px rgba(0,0,0,.35))}
+.tug-kl{left:calc(15% - 98px)}.tug-kr{right:calc(15% - 98px)}
+.tug-k>div{transform-origin:50% 90%;transition:transform .8s cubic-bezier(.2,.9,.25,1)}
+.tug-kl>div{animation:tugl1 1.6s ease-in-out infinite}.tug-kr>div{animation:tugr1 1.6s ease-in-out infinite}
+@keyframes tugl1{0%,100%{transform:scaleX(-1) rotate(4deg)}50%{transform:scaleX(-1) rotate(9deg)}}
+@keyframes tugr1{0%,100%{transform:rotate(4deg)}50%{transform:rotate(9deg)}}
+.tug.tl .tug-kl>div{animation:none;transform:scaleX(-1) rotate(20deg)}.tug.tl .tug-kr>div{animation:none;transform:rotate(-14deg) translateX(-6px)}
+.tug.tr .tug-kr>div{animation:none;transform:rotate(20deg)}.tug.tr .tug-kl>div{animation:none;transform:scaleX(-1) rotate(-14deg) translateX(-6px)}
+.tug-pupil{transition:transform .4s;transform-box:fill-box;transform-origin:center}
+.tug.tl .tug-kr .tug-pupil,.tug.tr .tug-kl .tug-pupil{transform:scale(.6)}
+.tug.tl .tug-kl .tug-pupil,.tug.tr .tug-kr .tug-pupil{transform:translateY(-1.5px)}
+@media (prefers-reduced-motion:reduce){.tug-k>div{animation:none !important}}
 .amr{position:relative;z-index:0;display:inline-block;white-space:nowrap}.amr-k{position:absolute;z-index:-1;left:-.2em;top:-.42em;width:7.5em;height:1.8em;overflow:visible;pointer-events:none;filter:drop-shadow(0 .03em .05em rgba(0,0,0,.5))}.amr-p{stroke-dasharray:1;stroke-dashoffset:0}@keyframes amrdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@supports (animation-timeline: view()){.amr{view-timeline-name:--amr}.amr-a .amr-p{animation:amrdraw linear both;animation-timeline:--amr;animation-range:entry 30% cover 40%}.amr-b .amr-p,.amr-b path{animation:amrdraw linear both;animation-timeline:--amr;animation-range:cover 38% cover 50%}.amr-b path:first-child{stroke-dasharray:1}}@media (max-width:620px){.amr{font-size:.78em}}@media (prefers-reduced-motion:reduce){.amr-p,.amr-b path{animation:none!important;stroke-dashoffset:0}}
 @keyframes ropedraw{to{stroke-dashoffset:0}}
 @keyframes ropesway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.4deg)}}
@@ -34,6 +46,54 @@ a{color:#F8BF52}a:hover{color:#F1A117}
 .rope-d{stroke-dasharray:2400;stroke-dashoffset:2400;animation:ropedraw 3s cubic-bezier(.3,.7,.2,1) .2s forwards}
 @media (max-width:860px){.hero-rope{opacity:.22}}
 @media (prefers-reduced-motion:reduce){.rope-sway{animation:none}.rope-d{animation:none;stroke-dashoffset:0}}
+.knit{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='%23F8BF52' stroke-opacity='.05' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 3 C 4 11, 8 16, 11 23'/%3E%3Cpath d='M20 3 C 18 11, 14 16, 11 23'/%3E%3C/g%3E%3C/svg%3E") !important;background-size:22px 26px !important}
+@media (max-width:620px){.retro{padding:20px !important;gap:28px !important}}
+@media (max-width:700px){.qa{grid-template-columns:1fr !important}}
+@media (max-width:620px){.rdot span:last-child{display:none}.rdot[aria-pressed="true"] span:last-child{display:block}}
+.radar-sweep{position:absolute;inset:0;border-radius:999px;background:conic-gradient(from 0deg,transparent 0deg,rgba(248,191,82,.04) 300deg,rgba(248,191,82,.32) 360deg);animation:rsw 6s linear infinite}@keyframes rsw{to{transform:rotate(360deg)}}.rdot span:first-child{position:relative}.rdot span:first-child::after{content:"";position:absolute;inset:0;border-radius:999px;animation:rping 6s linear infinite;animation-delay:var(--pd,0s)}@keyframes rping{0%{box-shadow:0 0 0 0 rgba(248,191,82,.75)}10%,100%{box-shadow:0 0 0 12px rgba(248,191,82,0)}}@media (prefers-reduced-motion:reduce){.radar-sweep,.rdot span:first-child::after{animation:none}}.rdot:focus-visible span:first-child{outline:2px solid #F8BF52;outline-offset:3px}
+.tun{position:relative;height:560vh;margin:0 -24px 40px}
+.tstage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:700px;background:radial-gradient(circle at 50% 50%,#2A0E15 0%,#0E0C0C 70%)}
+.tring{position:absolute;left:50%;top:50%;width:min(80vmin,720px);height:min(80vmin,720px);will-change:transform,opacity}
+.tring svg{display:block;width:100%;height:100%}
+.thint{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);z-index:5;color:#F1F1F1;font-size:14px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.thint span{display:inline-block;animation:thb 1.6s ease-in-out infinite;color:#F8BF52}@keyframes thb{50%{transform:translateY(5px)}}
+.ttxt{position:absolute;left:clamp(24px,7vw,96px);bottom:clamp(48px,13vh,130px);max-width:min(560px,84vw);opacity:0;z-index:5}
+.ttn{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F8BF52;margin-bottom:10px}
+.ttz{display:block;overflow:hidden;padding:.08em 0 .14em}
+.tti{display:block;font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(44px,7vw,100px);letter-spacing:-.045em;line-height:1;color:#F1F1F1}
+.ttxt p{margin:14px 0 0;color:#DEDBD4;font-size:clamp(16px,1.4vw,20px);line-height:1.5;background:rgba(14,12,12,.55);padding:10px 14px;border-radius:12px}
+.tcover{position:absolute;inset:0;background:#151515;clip-path:circle(0% at 50% 50%);z-index:6}
+@media (prefers-reduced-motion:reduce){.tun{height:auto}.tstage{display:none}}
+.zwrap{transform-origin:var(--ox,50%) var(--oy,50%)}
+.zwrap.zin{transform:scale(9);filter:blur(10px);transition:transform .75s cubic-bezier(.5,0,.75,.15),filter .75s ease-in}
+.zwrap.zhold{transform:scale(9);filter:blur(10px);transition:none}
+.zwrap.zout{transition:transform .8s cubic-bezier(.16,1,.3,1),filter .8s ease-out}
+.dive{position:fixed;inset:0;z-index:60;overflow-y:auto;visibility:hidden}
+.dive.on{visibility:visible;animation:dvin .6s cubic-bezier(.16,1,.3,1)}
+@keyframes dvin{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+.kw{position:fixed;inset:0;z-index:80;pointer-events:none;visibility:hidden}
+.kw-in{position:absolute;inset:0;background-color:#B4482A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='52' viewBox='0 0 44 52'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M4 4 C 8 20, 16 32, 22 48' stroke='%23D9653A' stroke-width='9'/%3E%3Cpath d='M40 4 C 36 20, 28 32, 22 48' stroke='%23E07A4C' stroke-width='9'/%3E%3Cpath d='M6 8 C 9 20, 15 30, 20 42' stroke='%23F09062' stroke-opacity='.5' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");background-size:44px 52px;background-position:var(--hx,50%) var(--hy,50%);clip-path:circle(0px at var(--hx,50%) var(--hy,50%))}
+.kw.kin,.kw.kfade,.kw.kshow,.kw.kshrink{visibility:visible}
+.kw.kin .kw-in{clip-path:circle(160vmax at var(--hx,50%) var(--hy,50%));background-size:300px 354px;transition:clip-path .55s cubic-bezier(.7,0,.84,0) .2s,background-size .55s cubic-bezier(.7,0,.84,0) .2s}
+.kw.kfade{opacity:0;transition:opacity .5s ease-out}.kw.kfade .kw-in{clip-path:none;background-size:300px 354px}
+.kw.kshow{animation:kwshow .3s ease-in both}.kw.kshow .kw-in{clip-path:circle(160vmax at var(--hx,50%) var(--hy,50%));background-size:300px 354px}
+@keyframes kwshow{from{opacity:0}to{opacity:1}}
+.kw.kshrink .kw-in{clip-path:circle(0px at var(--hx,50%) var(--hy,50%));background-size:44px 52px;transition:clip-path .8s cubic-bezier(.16,1,.3,1),background-size .8s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){.kw{display:none}.zwrap{transform:none !important;filter:none !important}.dive.on{animation:none}}
+.dive-hole{width:14px;height:14px;border-radius:999px;background:#151515;box-shadow:0 0 0 3px rgba(21,21,21,.25);transition:transform .6s}.dive-btn:hover .dive-hole{transform:scale(1.6)}
+.yr{position:relative;padding-top:6px}
+.yr-svg{position:absolute;left:0;right:0;top:0;width:100%;height:40px;overflow:visible}
+.yr-path{stroke-dasharray:1;stroke-dashoffset:1;animation:yrd 6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes yrd{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+.yr-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding-top:34px}
+.yr-m{display:flex;flex-direction:column;gap:6px;opacity:0;animation:yrm 6s ease infinite;animation-delay:calc(var(--i) * .35s)}
+@keyframes yrm{0%{opacity:0;transform:translateY(6px)}6%,90%{opacity:1;transform:none}100%{opacity:0}}
+.yr-dot{width:12px;height:12px;border-radius:999px;background:#CF5A2C;margin-top:-30px;margin-bottom:10px;box-shadow:0 0 0 4px #151515}
+.yr-m:last-child .yr-dot{width:18px;height:18px;background:#F8BF52;margin-top:-33px}
+@media (max-width:760px){.yr-grid{grid-template-columns:repeat(4,1fr);row-gap:22px}.yr-svg{display:none}.yr-dot{margin-top:0}.yr-m:last-child .yr-dot{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.yr-path,.yr-m{animation:none;stroke-dashoffset:0;opacity:1}}
+@media (max-width:760px){.lv{grid-template-columns:1fr !important}}@media (max-width:620px){#s4 article{padding:20px !important}}
+.story{background:linear-gradient(160deg,#461220 0%,#8A2440 55%,#CF5A2C 100%)}.story::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='%23F8BF52' stroke-opacity='.08' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 3 C 4 11, 8 16, 11 23'/%3E%3Cpath d='M20 3 C 18 11, 14 16, 11 23'/%3E%3C/g%3E%3C/svg%3E");background-size:22px 26px}
 .dif{border:1px solid rgba(241,241,241,.16);border-radius:14px;padding:14px 16px;background:rgba(14,12,12,.35)}
 .navl{white-space:nowrap;text-decoration:none;color:#DEDBD4;font-size:14px;padding:8px 14px;border-radius:999px}.navl:hover{background:rgba(241,241,241,.08);color:#F1F1F1}
 .sumc{text-decoration:none;color:inherit;transition:border-color .3s,transform .3s}.sumc:hover{border-color:#F8BF52 !important;transform:translateY(-2px)}
@@ -44,6 +104,7 @@ a{color:#F8BF52}a:hover{color:#F1A117}
 <body>
 
 <main style="background: #151515; color: #F1F1F1; font-family: 'Geist', 'Inter', system-ui, sans-serif; font-weight: 300; font-size: 16px; line-height: 1.65">
+<div class="zwrap" id="zwrap">
 
 <header class="hero" style="position: relative; overflow: hidden; background: #0E0C0C; padding: 112px 24px 104px">
 <div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 999px; background: #5A1528; filter: blur(120px); opacity: 0.7; top: -160px; left: -120px"></div>
@@ -53,117 +114,46 @@ a{color:#F8BF52}a:hover{color:#F1A117}
 <svg class="hero-rope" aria-hidden="true" viewBox="0 0 180 800" preserveAspectRatio="xMidYMin slice" style="position: absolute; top: 0; right: 0; transform: scaleX(-1); height: 100%; width: 180px; filter: drop-shadow(6px 12px 10px rgba(0,0,0,.45))"><g class="rope-sway rope-sway2"><path class="rope-d" d="M90 -20 C 40 120, 140 200, 96 320 C 70 392, 20 420, 34 470 C 48 520, 120 512, 116 462 C 112 410, 40 430, 60 520 C 80 610, 150 680, 92 820" fill="none" stroke="#CF5A2C" stroke-width="15" stroke-linecap="round"/><path class="rope-d" d="M90 -20 C 40 120, 140 200, 96 320 C 70 392, 20 420, 34 470 C 48 520, 120 512, 116 462 C 112 410, 40 430, 60 520 C 80 610, 150 680, 92 820" fill="none" stroke="#F09062" stroke-width="4" stroke-linecap="round" opacity=".45" transform="translate(-3 -2)"/></g></svg>
 <div style="position: relative; z-index: 1; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Tric · plano de aquisição · dezembro de 2026</p>
-<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(42px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.03em; max-width: 860px">A Tric já tem mil pessoas na lista de espera. <span style="color: #F8BF52">Este é o meu plano para fazê-la ganhar mercado.</span></h1>
-<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #DEDBD4; max-width: 760px">Vi a Ana contando que montou a lista de espera da Tric num domingo, ela e a IA: domínio, site, captura de leads e funil com métricas. Antes, entregar esse resultado levaria um mês e meio e exigiria minimamente uma equipe.</p><p style="margin: 0; font-size: 21px; line-height: 1.55; color: #DEDBD4; max-width: 760px">Essa é a melhor prova da minha tese: <span style="background: #F8BF52; color: #151515; border-radius: 4px; padding: 0 4px; font-weight: 400">IA deixou mais fácil e barato construir. Mas ser escolhido, não.</span></p>
-<p style="margin: 0; font-size: 14px; color: #BDB7AF; font-weight: 400">Por Caroline Brotto · para Ana Zucato e Julia Bueno · olhar de quem está de fora, feito com informação pública</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.03em; max-width: 880px">A Tric colocou 1.000+ pessoas em uma lista de espera. <span style="color: #F8BF52">Este é o meu plano para transformar isso em demanda.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #DEDBD4; max-width: 760px">A Ana (CEO da Tric) contou que montou a lista de espera do novo produto num domingo, ela e a IA: domínio, site, captura de leads e funil com atualizações direto no Slack.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #DEDBD4; max-width: 760px">Esse é um trabalho que antes levaria pelo menos um mês e meio e exigiria uma equipe inteira.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #DEDBD4; max-width: 760px">Essa é a melhor prova da minha tese: <span style="background: #F8BF52; color: #151515; border-radius: 4px; padding: 0 4px; font-weight: 400">Construir está ficando mais fácil e mais barato. Ser escolhido, não.</span></p>
+<p style="margin: 0; font-size: 14px; color: #BDB7AF; font-weight: 400">Criado por Caroline Brotto · material independente, estilo "como eu faria". Feito com informações públicas e sem vínculo com a Tric.</p>
 </div>
 </header>
 
 <nav aria-label="Seções do plano" style="position: sticky; top: 0; z-index: 20; background: rgba(21,21,21,.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(241,241,241,.12)">
 <div style="max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 4px; overflow-x: auto">
-<a class="navl" href="#resumo">A proposta</a><a class="navl" href="#s1">Momento</a><a class="navl" href="#s2">Posicionamento</a><a class="navl" href="#s3">Canais</a><a class="navl" href="#s4">Alavancas</a><a class="navl" href="#s5">Lançamento</a><a class="navl" href="#s6">Marca</a><a class="navl" href="#s7">Creators</a><a class="navl" href="#s8">Sobre mim</a>
+<a class="navl" href="#s1">Momento</a><a class="navl" href="#s2">A base</a><a class="navl" href="#s3">Canais</a><a class="navl" href="#s4">Alavancas</a><a class="navl" href="#s5">Campanha</a><a class="navl" href="#s6">Marca</a><a class="navl" href="#s8">Sobre mim</a>
 </div>
 </nav>
 
-<section id="resumo" style="padding: 80px 24px; background: #151515; border-bottom: 1px solid rgba(241,241,241,.12)">
-<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">A proposta</p>
-<h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; max-width: 820px">Fiz um deep dive para chegar nas <a href="#s4" style="color: #F8BF52; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">principais alavancas</a> de crescimento, e também sugeri uma <a href="#s5" style="color: #F8BF52; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">campanha de lançamento</a> pós-beta.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
-<a class="sumc" href="#s1" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #1C1B1A; border: 1px solid rgba(241,241,241,.12)"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">01 · O momento</span><span style="color: #F1F1F1; font-size: 15px; line-height: 1.55; font-weight: 400">Dezembro é o mês dos agentes. O mercado está se educando sozinho, e a Tric precisa estampar o diferencial.</span><span style="color: #F8BF52; font-size: 14px; font-weight: 400; margin-top: auto">Ler →</span></a>
-<a class="sumc" href="#s2" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #1C1B1A; border: 1px solid rgba(241,241,241,.12)"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">02 · Posicionamento</span><span style="color: #F1F1F1; font-size: 15px; line-height: 1.55; font-weight: 400">A agente de IA do casal. Feita para dois, toma a iniciativa e deixa cada um no controle.</span><span style="color: #F8BF52; font-size: 14px; font-weight: 400; margin-top: auto">Ler →</span></a>
-<a class="sumc" href="#s3" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #1C1B1A; border: 1px solid rgba(241,241,241,.12)"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">03 · Canais</span><span style="color: #F1F1F1; font-size: 15px; line-height: 1.55; font-weight: 400">Foco em quatro: indicação, conteúdo próprio, creators e influência, parcerias. Busca e eventos ficam para depois.</span><span style="color: #F8BF52; font-size: 14px; font-weight: 400; margin-top: auto">Ler →</span></a>
-<a class="sumc" href="#s4" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #1C1B1A; border: 1px solid rgba(241,241,241,.12)"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">04 · Alavancas</span><span style="color: #F1F1F1; font-size: 15px; line-height: 1.55; font-weight: 400">Indicação que nasce do uso, casais embaixadores e parceiros nos momentos de virada do casal.</span><span style="color: #F8BF52; font-size: 14px; font-weight: 400; margin-top: auto">Ler →</span></a>
-<a class="sumc" href="#s5" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #1C1B1A; border: 1px solid rgba(241,241,241,.12)"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">05 · Lançamento</span><span style="color: #F1F1F1; font-size: 15px; line-height: 1.55; font-weight: 400">"Férias bem amarradas": Natal, Ano-Novo e férias como a temporada de estreia.</span><span style="color: #F8BF52; font-size: 14px; font-weight: 400; margin-top: auto">Ler →</span></a>
-<a class="sumc" href="#s6" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #1C1B1A; border: 1px solid rgba(241,241,241,.12)"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">06 · Marca</span><span style="color: #F1F1F1; font-size: 15px; line-height: 1.55; font-weight: 400">A Tric como personagem com voz e humor, contra a carga mental de quem organiza tudo sozinho.</span><span style="color: #F8BF52; font-size: 14px; font-weight: 400; margin-top: auto">Ler →</span></a>
-<a class="sumc" href="#s7" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #1C1B1A; border: 1px solid rgba(241,241,241,.12)"><span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">07 · Creators</span><span style="color: #F1F1F1; font-size: 15px; line-height: 1.55; font-weight: 400">Uma máquina de mídia paga, influência e creators em 7 etapas, do garimpo ao anúncio.</span><span style="color: #F8BF52; font-size: 14px; font-weight: 400; margin-top: auto">Ler →</span></a>
-</div>
-</div>
-</section>
-
 <section id="s1" style="padding: 96px 24px; background: #151515">
 <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">01 · O momento</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">01 · O momento do mercado</p>
 <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.03em">Dezembro virou o mês dos agentes.<br>Isso ajuda <span style="color: #F8BF52">e</span> atrapalha.</h2>
 <p style="margin: 0; color: #DEDBD4; max-width: 820px">No dia 2, a OpenAI liberou o ChatGPT Dot para assinantes. No dia 3, a Muse, agente pessoal da Meta, chegou ao Brasil: em português, de graça e dentro do WhatsApp. A Tric abre o beta no mesmo mês.</p>
-<div class="pw" id="pw">
-<div style="position: absolute; inset: 0; background: #F1F1F1; color: #151515">
-<div class="pw-txt pw-txl" style="position: absolute; left: 0; top: 0; bottom: 0; width: 50%; box-sizing: border-box; padding: 40px clamp(24px, 4cqw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 14px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #7A5A1E; font-weight: 500">Ajuda porque</p>
-<p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: clamp(22px, 2.8cqw, 32px); line-height: 1.1; letter-spacing: -0.03em">O mercado está se educando sozinho.</p>
-<p style="margin: 0; color: #2A2725; font-size: 15px">A Meta está pagando para ensinar o brasileiro o que é um agente no WhatsApp. A Tric não precisa explicar o que é um agente, só por que um agente para dois. E todo jornalista cobrindo a Muse precisa de um ângulo brasileiro.</p>
-<p style="margin: 4px 0 0; font-size: 13px; font-weight: 400; opacity: .7">(traga o mouse aqui)</p>
-</div>
-</div>
-<div class="pw-arm" aria-hidden="true">
-<div class="pw-in" style="background: #461220; color: #F1F1F1">
-<div class="pw-txt pw-txr" style="position: absolute; right: 0; top: 0; bottom: 0; width: 50%; box-sizing: border-box; padding: 40px clamp(24px, 4cqw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 14px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 500">Atrapalha porque</p>
-<p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: clamp(22px, 2.8cqw, 32px); line-height: 1.1; letter-spacing: -0.03em">Sem diferencial estampado, vira <span style="color: #F8BF52">"mais um agente"</span>.</p>
-<p style="margin: 0; color: #F1F1F1; font-size: 15px">O casal vai ouvir "agente de IA" o dezembro inteiro, e a atenção ficou cara justo na semana do lançamento. Quem não deixar claro por que é diferente some no barulho. Por isso a próxima seção começa pelo posicionamento.</p>
-<p style="margin: 4px 0 0; font-size: 13px; font-weight: 400; opacity: .7">(traga o mouse aqui)</p>
-</div>
-</div>
-</div>
-<div class="pw-rope" aria-hidden="true"><div style="position: absolute; left: -6px; top: 0; width: 12px; height: 1930px; border-radius: 6px; background: repeating-linear-gradient(160deg, #C9542B 0 5px, #B4482A 5px 8px, #D9653A 8px 11px); box-shadow: 4px 6px 10px rgba(0,0,0,.28)"></div><div style="position: absolute; left: -44px; top: 1910px; filter: drop-shadow(6px 10px 10px rgba(0,0,0,.3))"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="40" fill="#C9542B"/><g fill="none" stroke="#E2774A" stroke-width="3" stroke-linecap="round"><path d="M10 34c14-8 52-8 68 4"/><path d="M8 48c16-10 54-10 72 2"/><path d="M14 62c14-8 44-8 60 0"/><path d="M30 8c-10 18-10 54 4 74"/><path d="M50 6c-8 20-6 56 8 74"/></g><g fill="none" stroke="#A9431F" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M20 22c16 6 34 6 50-2"/><path d="M18 72c14-4 36-4 52 2"/></g><circle cx="44" cy="44" r="40" fill="none" stroke="#9C3D1C" stroke-width="2"/></svg></div></div>
-<div data-pf="l" style="position: absolute; left: 0; top: 0; bottom: 0; width: 50%; z-index: 4"></div>
-<div data-pf="r" style="position: absolute; right: 0; top: 0; bottom: 0; width: 50%; z-index: 4"></div>
-</div>
+<div class="tug" id="pw"><div class="tug-side tug-l" style="background: #F1F1F1; color: #151515"><div class="tug-txt" style="text-align: left"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #7A5A1E; font-weight: 500">Ajuda porque</p><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -0.03em">O mercado está se educando sozinho.</p><p style="margin: 0; font-size: 15px; opacity: .92">A Meta está pagando para ensinar o brasileiro o que é um agente no WhatsApp. A Tric não precisa explicar o que é um agente, só por que um agente para dois. E todo jornalista cobrindo a Muse precisa de um ângulo brasileiro.</p><p style="margin: 2px 0 0; font-size: 13px; font-weight: 400; opacity: .65">(puxe para este lado)</p></div></div><div class="tug-side tug-r" style="background: #461220; color: #F1F1F1"><div class="tug-txt" style="text-align: left"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 500">Atrapalha porque</p><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -0.03em">Sem diferencial estampado, vira <span style="color: #F8BF52">"mais um agente"</span>.</p><p style="margin: 0; font-size: 15px; opacity: .92">O casal vai ouvir "agente de IA" o dezembro inteiro, e a atenção ficou cara justo na semana do lançamento. Quem não deixar claro por que é diferente some no barulho. Por isso a próxima seção começa pela base.</p><p style="margin: 2px 0 0; font-size: 13px; font-weight: 400; opacity: .65">(puxe para este lado)</p></div></div><div class="tug-track" aria-hidden="true"><div class="tug-cord"></div><div class="tug-flag"><svg viewBox="0 0 30 44" width="30" height="44"><path d="M15 0 L15 10" stroke="#F8BF52" stroke-width="3"/><path d="M15 8 L4 40 L15 32 L26 40 Z" fill="#F8BF52"/></svg></div><div class="tug-k tug-kl"><div class="tug-body" style="transform: scaleX(-1)"><svg viewBox="0 0 120 100" width="110" height="92"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 62 C 20 62, 34 60, 44 46 C 54 30, 78 26, 82 46 C 86 66, 58 74, 50 60 C 44 50, 54 40, 66 42" stroke="#CF5A2C" stroke-width="13"/><path d="M66 42 C 80 44, 82 60, 92 66 C 100 71, 104 80, 100 92" stroke="#8E3418" stroke-width="17"/><path d="M66 42 C 80 44, 82 60, 92 66 C 100 71, 104 80, 100 92" stroke="#CF5A2C" stroke-width="13"/></g><g><circle cx="54" cy="44" r="7.5" fill="#F1F1F1"/><circle cx="72" cy="44" r="7.5" fill="#F1F1F1"/><circle class="tug-pupil" cx="56" cy="45" r="3.6" fill="#151515"/><circle class="tug-pupil" cx="74" cy="45" r="3.6" fill="#151515"/></g></svg></div></div><div class="tug-k tug-kr"><div class="tug-body"><svg viewBox="0 0 120 100" width="110" height="92"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 62 C 20 62, 34 60, 44 46 C 54 30, 78 26, 82 46 C 86 66, 58 74, 50 60 C 44 50, 54 40, 66 42" stroke="#CF5A2C" stroke-width="13"/><path d="M66 42 C 80 44, 82 60, 92 66 C 100 71, 104 80, 100 92" stroke="#8E3418" stroke-width="17"/><path d="M66 42 C 80 44, 82 60, 92 66 C 100 71, 104 80, 100 92" stroke="#CF5A2C" stroke-width="13"/></g><g><circle cx="54" cy="44" r="7.5" fill="#F1F1F1"/><circle cx="72" cy="44" r="7.5" fill="#F1F1F1"/><circle class="tug-pupil" cx="56" cy="45" r="3.6" fill="#151515"/><circle class="tug-pupil" cx="74" cy="45" r="3.6" fill="#151515"/></g></svg></div></div></div><div data-pf="l" style="position: absolute; left: 0; top: 0; bottom: 0; width: 50%; z-index: 4"></div><div data-pf="r" style="position: absolute; right: 0; top: 0; bottom: 0; width: 50%; z-index: 4"></div></div>
 <div class="pw-m" style="gap: 16px">
 <div style="background: #F1F1F1; color: #151515; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #7A5A1E; font-weight: 500">Ajuda porque</p><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em">O mercado está se educando sozinho.</p><p style="margin: 0; color: #2A2725; font-size: 15px">A Meta está pagando para ensinar o brasileiro o que é um agente no WhatsApp. A Tric não precisa explicar o que é um agente, só por que um agente para dois. E todo jornalista cobrindo a Muse precisa de um ângulo brasileiro.</p></div>
-<div style="background: #461220; color: #F1F1F1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 500">Atrapalha porque</p><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em">Sem diferencial estampado, vira <span style="color: #F8BF52">"mais um agente"</span>.</p><p style="margin: 0; font-size: 15px">O casal vai ouvir "agente de IA" o dezembro inteiro, e a atenção ficou cara justo na semana do lançamento. Quem não deixar claro por que é diferente some no barulho. Por isso a próxima seção começa pelo posicionamento.</p></div>
+<div style="background: #461220; color: #F1F1F1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 500">Atrapalha porque</p><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em">Sem diferencial estampado, vira <span style="color: #F8BF52">"mais um agente"</span>.</p><p style="margin: 0; font-size: 15px">O casal vai ouvir "agente de IA" o dezembro inteiro, e a atenção ficou cara justo na semana do lançamento. Quem não deixar claro por que é diferente some no barulho. Por isso a próxima seção começa pela base.</p></div>
 </div>
-<p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Atrapalha porque: sem diferencial estampado, vira mais um agente. O casal vai ouvir "agente de IA" o dezembro inteiro, e a atenção ficou cara justo na semana do lançamento. Quem não deixar claro por que é diferente some no barulho. Por isso a próxima seção começa pelo posicionamento.</p>
+<p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Atrapalha porque: sem diferencial estampado, vira mais um agente. O casal vai ouvir "agente de IA" o dezembro inteiro, e a atenção ficou cara justo na semana do lançamento. Quem não deixar claro por que é diferente some no barulho. Por isso a próxima seção começa pela base.</p>
 </div>
 </section>
 
-<section id="s2" style="padding: 96px 24px; background: #461220">
+<section id="s2" class="knit" style="padding: 96px 24px; background: #461220">
 <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">02 · O começo</p>
-<h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">Posicionamento e diferenciais.</h2>
-<p style="margin: 0; color: #F1F1F1; max-width: 820px">Antes de escolher onde aparecer, proponho um checklist: para quem, o que dizer, o que nos diferencia, contra quem e com que prova. Marque cada item quando concordar que ele está definido.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
-<div style="flex: 1 1 240px; height: 8px; border-radius: 999px; background: rgba(241,241,241,.16); overflow: hidden"><div style="height: 8px; border-radius: 999px; background: #F8BF52; width: 0%; transition: width .4s" id="ckbar"></div></div>
-<p style="margin: 0; font-size: 14px; font-weight: 400; color: #F1F1F1"><span id="ckcount">0</span> de 5 definidos</p>
-</div>
-
-<button type="button" class="ck" aria-pressed="false" data-ck="0" style="all: unset; box-sizing: border-box; display: flex; gap: 20px; align-items: flex-start; padding: 24px; border-radius: 24px; background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16)">
-<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 999px; border: 2px solid #F8BF52; background: transparent; display: flex; align-items: center; justify-content: center"><span class="ckm" style="display:none;line-height:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span></span>
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: #F1F1F1">Para quem</span><span style="color: #DEDBD4">Casais de qualquer formato, com duas rotinas corridas, duas agendas e mil conversas misturadas em grupos de WhatsApp.</span></span>
-</button>
-
-<button type="button" class="ck" aria-pressed="false" data-ck="1" style="all: unset; box-sizing: border-box; display: flex; gap: 20px; align-items: flex-start; padding: 24px; border-radius: 24px; background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16)">
-<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 999px; border: 2px solid #F8BF52; background: transparent; display: flex; align-items: center; justify-content: center"><span class="ckm" style="display:none;line-height:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span></span>
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: #F1F1F1">A mensagem</span><span style="color: #DEDBD4">Tric, a agente de IA do casal. Uma conversa, duas pessoas e uma IA que entende vocês como casal. O manifesto já tem a frase-mãe: amar é uma conversa a dois.</span></span>
-</button>
-
-<button type="button" class="ck" aria-pressed="false" data-ck="2" style="all: unset; box-sizing: border-box; display: flex; gap: 20px; align-items: flex-start; padding: 24px; border-radius: 24px; background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16)">
-<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 999px; border: 2px solid #F8BF52; background: transparent; display: flex; align-items: center; justify-content: center"><span class="ckm" style="display:none;line-height:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span></span>
-<span style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: #F1F1F1">Os diferenciais</span>
-<span style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; color: #DEDBD4; font-size: 15px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">02 · A base</p>
+<h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">Antes de falarmos sobre demanda e distribuição, precisamos entender se a fundação está pronta.</h2>
+<div style="display: flex; flex-direction: column">
+<div class="qa" style="display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 12px 32px; padding: 24px 0; border-top: 1px solid rgba(241,241,241,.18)"><div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; color: #F1F1F1">Sabemos para quem é?</span><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #F8BF52; background: #F8BF52; color: #151515">Sim</span></div><div style="color: #DEDBD4; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0">Casais de qualquer formato, com duas rotinas corridas, duas agendas e mil conversas misturadas em grupos de WhatsApp.</p></div></div><div class="qa" style="display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 12px 32px; padding: 24px 0; border-top: 1px solid rgba(241,241,241,.18)"><div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; color: #F1F1F1">Temos a mensagem?</span><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #F8BF52; background: #F8BF52; color: #151515">Sim</span></div><div style="color: #DEDBD4; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0"><strong style="color: #F8BF52; font-weight: 500">A agente de IA do casal.</strong> Uma conversa, duas pessoas e uma IA que entende vocês como casal.</p></div></div><div class="qa" style="display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 12px 32px; padding: 24px 0; border-top: 1px solid rgba(241,241,241,.18)"><div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; color: #F1F1F1">Sabemos por que escolheriam a Tric?</span><span style="font-size: 13px; color: #F2D3DA; font-weight: 400">Principais diferenciais listados</span><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #F8BF52; background: #F8BF52; color: #151515">Sim</span></div><div style="color: #DEDBD4; display: flex; flex-direction: column; gap: 12px"><span style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; color: #DEDBD4; font-size: 15px">
 <span class="dif" style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #F8BF52; font-weight: 500">Feita para dois.</strong>Fala com os dois num chat a três, como um grupo de WhatsApp.</span>
 <span class="dif" style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #F8BF52; font-weight: 500">Toma a iniciativa.</strong>Avisa, sugere e propõe antes de alguém pedir.</span>
 <span class="dif" style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #F8BF52; font-weight: 500">Cada um no controle.</strong>Cada um conecta o que é seu e escolhe o que compartilha. Pagar ou comprar, só com o ok do dono da conta.</span>
 <span class="dif" style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #F8BF52; font-weight: 500">Sem prompt.</strong>Pede-se como se pediria a uma pessoa.</span>
 <span class="dif" style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #F8BF52; font-weight: 500">Resolve, não só responde.</strong>Paga conta, monta viagem, faz a lista do mercado. E nasce da Noh, que já move o dinheiro de casais com Open Finance.</span>
-</span></span>
-</button>
-
-<button type="button" class="ck" aria-pressed="false" data-ck="3" style="all: unset; box-sizing: border-box; display: flex; gap: 20px; align-items: flex-start; padding: 24px; border-radius: 24px; background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16)">
-<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 999px; border: 2px solid #F8BF52; background: transparent; display: flex; align-items: center; justify-content: center"><span class="ckm" style="display:none;line-height:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span></span>
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: #F1F1F1">O posicionamento</span><span style="color: #DEDBD4">Pura e simplesmente: <strong style="color: #F8BF52; font-weight: 500">a agente de IA do casal.</strong></span></span>
-</button>
-
-<button type="button" class="ck" aria-pressed="false" data-ck="4" style="all: unset; box-sizing: border-box; display: flex; gap: 20px; align-items: flex-start; padding: 24px; border-radius: 24px; background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16)">
-<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 999px; border: 2px solid #F8BF52; background: transparent; display: flex; align-items: center; justify-content: center"><span class="ckm" style="display:none;line-height:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span></span>
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: #F1F1F1">Tom de voz</span><span style="color: #DEDBD4">Leve, próximo e amarrado no nó, como no "a vida a dois, bem amarrada" dos posts.</span></span>
-</button>
-
-<div id="ckdone" style="display:none">
-<div style="background: #F8BF52; color: #151515; border-radius: 24px; padding: 24px 28px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Base pronta. Agora sim, os canais.</div>
-</div>
-<div id="cknot">
-<p style="margin: 0; font-size: 14px; color: #F2D3DA; font-weight: 400">Com os cinco marcados, os canais entram em cena.</p>
+</span></div></div><div class="qa" style="display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 12px 32px; padding: 24px 0; border-top: 1px solid rgba(241,241,241,.18)"><div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; color: #F1F1F1">Sabemos contra o que competimos?</span><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #F8BF52; background: #F8BF52; color: #151515">Sim</span></div><div style="color: #DEDBD4; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0">Contra o grupo de WhatsApp, a planilha e a memória de quem organiza tudo. E, desde dezembro, contra os agentes genéricos.</p></div></div><div class="qa" style="display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 12px 32px; padding: 24px 0; border-top: 1px solid rgba(241,241,241,.18)"><div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; color: #F1F1F1">Temos prova?</span><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #F8BF52; background: transparent; color: #F8BF52">Ainda não</span></div><div style="color: #DEDBD4; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; color: #F1F1F1">É isso que o beta e os creators vão gerar. <span style="background: #F8BF52; color: #151515; border-radius: 4px; padding: 0 4px; font-weight: 400">É daqui que o plano parte.</span></p></div></div>
 </div>
 </div>
 </section>
@@ -171,119 +161,73 @@ a{color:#F8BF52}a:hover{color:#F1A117}
 <section id="s3" style="padding: 96px 24px; background: #151515; overflow: hidden">
 <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">03 · Canais de aquisição</p>
-<h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">Onde encontrar nosso target.</h2>
+<h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">Onde está nosso target.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 14px; color: #DEDBD4">
-<p style="margin: 0">Usei o Bullseye, método do livro Traction. Imagine um alvo com três anéis.</p>
+<p style="margin: 0">Esse é o Bullseye, método do livro Traction.</p>
 <p style="margin: 0"><strong style="color: #F1F1F1; font-weight: 500">No anel de fora</strong> ficam todos os canais possíveis (o livro lista 19). <strong style="color: #F1F1F1; font-weight: 500">No do meio</strong>, os que parecem promissores e merecem um teste pequeno. <strong style="color: #F1F1F1; font-weight: 500">No centro</strong>, os poucos que recebem foco de verdade.</p>
-<p style="margin: 0">Nenhum canal chega ao centro por opinião. Ele chega porque o teste mostrou que funciona. Startup no começo não tem tempo nem verba para fazer tudo, e o método protege disso.</p>
-</div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
-<div aria-hidden="true" id="bOut" style="width: 280px; height: 280px; border-radius: 999px; border: 2px solid rgba(241,241,241,.18); background: transparent; display: flex; align-items: center; justify-content: center; transition: all .8s">
-<div id="bMid" style="width: 188px; height: 188px; border-radius: 999px; background: rgba(70,18,32,.35); border: 1px solid rgba(242,211,218,.3); display: flex; align-items: center; justify-content: center; transition: all .8s">
-<div id="bIn" style="width: 96px; height: 96px; border-radius: 999px; background: #F8BF52; color: #151515; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; transition: all .8s">centro</div>
+<p style="margin: 0">Nenhum canal pode chegar ao centro baseado em opinião. Ele chega porque o teste mostrou que funciona. Startup no começo não tem tempo nem verba para fazer tudo, e o método protege disso.</p>
 </div>
 </div>
-<p style="margin: 0; font-size: 14px; font-weight: 400; color: #DEDBD4">No carrossel agora: <span style="color: #F8BF52" id="tierName"></span></p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 400; color: #DEDBD4">
-<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #F8BF52"></span>Centro · ativar</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #8A2440"></span>Meio · testar com verba controlada</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #5E5853"></span>Fora · não agora</span>
-</div>
-<div id="stage" style="position: relative; height: 440px; perspective: 900px">
-<div aria-hidden="true" id="glow" style="position: absolute; left: 50%; top: 50%; width: min(80%, 760px); height: 300px; transform: translate(-50%, -50%); border-radius: 999px; background: radial-gradient(closest-side, #F8BF52, transparent); opacity: 0.22; transition: background 1s"></div>
-<div id="ring" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: center">
+<div id="stage" class="radar" style="position: relative; width: 100%; max-width: 460px; aspect-ratio: 1; margin: 0 auto">
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 999px; border: 1.5px solid rgba(241,241,241,.2); background: rgba(94,88,83,.12)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 18%; border-radius: 999px; border: 1px solid rgba(242,211,218,.28); background: rgba(138,36,64,.22)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 36%; border-radius: 999px; background: rgba(248,191,82,.2); border: 1px solid rgba(248,191,82,.5)"></div>
+<div aria-hidden="true" class="radar-sweep"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(241,241,241,.08)"></div>
+<div aria-hidden="true" style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(241,241,241,.08)"></div>
 
 </div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; font-weight: 400; color: #DEDBD4">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #F8BF52"></span>Centro · ativar</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #C2456A"></span>Meio · testar</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #8C847D"></span>Fora · não agora</span>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<p style="margin: 0; font-size: 14px; font-weight: 400" aria-live="polite"><span style="color: #BDB7AF"><span id="ringPos">01</span> / 11</span><span style="margin-left: 16px; color: #F1F1F1"><span id="ringLabel"></span></span></p>
-<div style="display: flex; gap: 8px">
-<button type="button" aria-label="Canal anterior" id="prev" class="pill" style="all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(241,241,241,.24); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1F1F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-<button type="button" aria-label="Próximo canal" id="next" class="pill" style="all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(241,241,241,.24); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1F1F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div style="background: #1C1B1A; border: 1px solid rgba(241,241,241,.12); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 340px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400" aria-live="polite"><span id="ringPos">01</span> / 11 · <span id="chTier"></span></p>
+<p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.05; letter-spacing: -0.03em; color: #F1F1F1"><span id="chTitle"></span></p>
+<p style="margin: 0; color: #DEDBD4; font-size: 15px"><span id="chNote"></span></p>
+<div style="border-top: 1px solid rgba(241,241,241,.16); padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-weight: 500; color: #F8BF52; font-size: 15px"><span id="chHowLabel"></span></p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><span id="chHow"></span></p></div>
+<div style="border-top: 1px solid rgba(241,241,241,.16); padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-weight: 500; color: #F8BF52; font-size: 15px"><span id="chMeasureLabel"></span></p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><span id="chMeasure"></span></p></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; flex-wrap: wrap"><button type="button" aria-label="Canal anterior" id="prev" class="pill" style="all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(241,241,241,.3); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1F1F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span style="font-size: 13px; color: #BDB7AF; flex: 1; text-align: center">Clique nos números do radar ou use as setas</span><button type="button" id="next" class="pill" style="all: unset; cursor: pointer; height: 44px; padding: 0 18px; border-radius: 999px; background: #F8BF52; color: #151515; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px">Próximo canal <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
-</div>
-<div style="background: #1C1B1A; border: 1px solid rgba(241,241,241,.12); border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Em foco: <span id="chTitle"></span></p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<div style="border-top: 1px solid rgba(241,241,241,.16); padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 500; color: #F8BF52"><span id="chHowLabel"></span></p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><span id="chHow"></span></p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.16); padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 500; color: #F8BF52"><span id="chMeasureLabel"></span></p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><span id="chMeasure"></span></p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="s4" style="padding: 96px 24px; background: #461220">
+<section id="s4" class="knit" style="padding: 96px 24px; background: #461220">
 <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">04 · Alavancas de crescimento</p>
 <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">O que dá para roubar de quem já cresceu assim.</h2>
-<p style="margin: 0; color: #F1F1F1; max-width: 820px">Estudei os cases de Nubank, Airbnb, Notion, Dropbox, Tinder, Duolingo e Calm. As boas práticas que servem para a Tric aparecem abaixo, cada uma na alavanca em que se encaixa.</p>
-
-<article style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline">
-<span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #F8BF52; letter-spacing: -0.03em">1</span>
-<h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Indicação que nasce do uso</h3>
-<span style="font-size: 14px; color: #DEDBD4; font-weight: 400">Dropbox, Calm</span>
-</div>
-<p style="margin: 0; color: #DEDBD4; max-width: 820px">O padrão que mais se repete nos cases: a melhor indicação acontece num momento do produto, não num botão "convide amigos". No Dropbox, compartilhar uma pasta obrigava o outro a criar conta. No Calm, a frase do dia vinha pronta para compartilhar.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">O programa a quatro</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Jantar com outro casal, viagem a quatro, aniversário de amigo. Quando a Tric organiza um plano que envolve outro casal, esse casal vê a Tric funcionando. É a pasta compartilhada do Dropbox, versão vida a dois.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Os dois casais ganham</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">No Dropbox, quem convidava e quem era convidado ganhavam espaço, que era o próprio produto. Na Tric, quem chama e quem vem ganham uso: créditos para a Tric resolver mais coisas pelos dois.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">O placar que vira post</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O site já mostra o placar de quem tirou o lixo. Se o placar da semana sai pronto para os stories, cada casal vira mídia: os amigos veem, riem, perguntam o que é. É a frase do dia do Calm, com mais graça.</p></div>
-</div>
-</article>
-
-<article style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline">
-<span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #F8BF52; letter-spacing: -0.03em">2</span>
-<h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Casais embaixadores</h3>
-<span style="font-size: 14px; color: #DEDBD4; font-weight: 400">Tinder, Notion</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Começar por quem puxa os outros</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O Tinder não lançou para todo mundo. Convenceu as pessoas mais influentes de cada fraternidade e as outras vieram atrás. Voltou do primeiro tour com quase 15 mil usuários.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Pequeno de propósito</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O programa de embaixadores do Notion começou com uma landing page: 400 inscritos, 20 escolhidos. Gerenciável e cheio de gente apaixonada.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Na Tric</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Os primeiros 20 casais creators são também os embaixadores: usam, mostram e puxam a turma de amigos casais. É a porta de entrada da máquina da seção 07.</p></div>
-</div>
-</article>
-
-<article style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline">
-<span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #F8BF52; letter-spacing: -0.03em">3</span>
-<h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Indicação via parceiros estratégicos</h3>
-<span style="font-size: 14px; color: #DEDBD4; font-weight: 400">AME</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Como a AME fazia</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">A AME, carteira digital da Americanas, quase não comprava mídia. Oferecia cashback no checkout das lojas e fechou parcerias com redes como Carrefour e postos de combustível para oferecer cashback à base deles.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Por que funciona</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O parceiro já tem a atenção e a confiança do cliente, num momento em que ele está tomando uma decisão. A marca nova pega carona nos dois.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Na Tric</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O manifesto já lista os momentos em que a vida a dois pede organização: "Pegamos as chaves!", o pet, a viagem. Cada um tem um parceiro natural.</p></div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-<div style="border: 1px solid rgba(241,241,241,.16); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Mudança</p><p style="margin: 0; font-size: 15px; color: #DEDBD4">Plataformas de aluguel e compra de imóvel, no dia da assinatura do contrato.</p></div>
-<div style="border: 1px solid rgba(241,241,241,.16); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Pet</p><p style="margin: 0; font-size: 15px; color: #DEDBD4">Planos de saúde pet. A Noh já tem a Dog Life.</p></div>
-<div style="border: 1px solid rgba(241,241,241,.16); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Viagem</p><p style="margin: 0; font-size: 15px; color: #DEDBD4">Conta global e turismo. A Noh já tem a Nomad.</p></div>
-<div style="border: 1px solid rgba(241,241,241,.16); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Casamento</p><p style="margin: 0; font-size: 15px; color: #DEDBD4">Listas de presente e assessorias, quando a lista de tarefas explode.</p></div>
-</div>
-<p style="margin: 0; color: #DEDBD4; max-width: 820px">E o parceiro mais barato já está em casa: a base da Noh, que passou de 400 mil downloads. Uma régua de CRM curta, com quatro mensagens testando quatro objeções, ficando com a que converte.</p>
-</article>
+<p style="margin: 0; color: #F1F1F1; max-width: 820px">Estudei os cases de Nubank, Airbnb, Notion, Dropbox, Tinder, Duolingo e Calm. Em cada alavanca, primeiro vem o que os cases mostram. Depois, a minha ideia para a Tric a partir disso.</p>
+<article style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #F8BF52; letter-spacing: -0.03em">1</span><h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Indicação que nasce do uso</h3></div><div class="lv" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px"><div style="background: rgba(0,0,0,.22); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #BDB7AF">O que os cases mostram</p><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(241,241,241,.25); color: #DEDBD4">Dropbox</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(241,241,241,.25); color: #DEDBD4">Calm</span></div><p style="margin: 0; color: #DEDBD4; font-size: 15px">A melhor indicação acontece num momento do produto, não num botão de "convide amigos".</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">No Dropbox, compartilhar uma pasta obrigava o outro a criar conta, e quem convidava e quem era convidado ganhavam espaço, que era o próprio produto. No Calm, a frase do dia vinha pronta para compartilhar.</p></div><div style="border: 1.5px solid #F8BF52; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #F8BF52">Minha ideia para a Tric</p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><strong style="color: #F1F1F1; font-weight: 500">O programa a quatro.</strong> Quando a Tric organiza um jantar ou uma viagem com outro casal, esse casal vê a Tric funcionando.</p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><strong style="color: #F1F1F1; font-weight: 500">Os dois casais ganham.</strong> Quem chama e quem vem ganham créditos para a Tric resolver mais coisas pelos dois.</p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><strong style="color: #F1F1F1; font-weight: 500">O placar que vira post.</strong> O placar da semana sai pronto para os stories, e cada casal vira mídia.</p></div></div></article>
+<article style="background: rgba(14,12,12,.55); border: 2px solid #F8BF52; box-shadow: 0 0 0 6px rgba(248,191,82,.08); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #F8BF52; letter-spacing: -0.03em">2</span><h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Casais creators e embaixadores</h3><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #F8BF52; color: #151515">A principal</span></div><div class="lv" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px"><div style="background: rgba(0,0,0,.22); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #BDB7AF">O que os cases mostram</p><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(241,241,241,.25); color: #DEDBD4">Tinder</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(241,241,241,.25); color: #DEDBD4">Notion</span></div><p style="margin: 0; color: #DEDBD4; font-size: 15px">O Tinder não lançou para todo mundo. Convenceu as pessoas mais influentes de cada fraternidade, e as outras vieram atrás. Voltou do primeiro tour com quase 15 mil usuários.</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O programa de embaixadores do Notion começou com uma landing page: 400 inscritos, 20 escolhidos. Pequeno, gerenciável e cheio de gente apaixonada.</p></div><div style="border: 1.5px solid #F8BF52; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #F8BF52">Minha ideia para a Tric</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Os primeiros 20 casais creators são também os embaixadores: usam a Tric, mostram a rotina e puxam a turma de amigos casais.</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">É a alavanca em que eu mais apostaria. O mergulho abaixo mostra como eu montaria a operação.</p></div></div><button type="button" class="dive-btn" id="diveIn" style="all: unset; cursor: pointer; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: #F8BF52; color: #151515; font-weight: 600; font-size: 16px"><span class="dive-hole" aria-hidden="true"></span>Mergulhar na alavanca principal</button></article>
+<article style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 44px; line-height: 1; color: #F8BF52; letter-spacing: -0.03em">3</span><h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Indicação via parceiros estratégicos</h3></div><div class="lv" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px"><div style="background: rgba(0,0,0,.22); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #BDB7AF">O que os cases mostram</p><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(241,241,241,.25); color: #DEDBD4">AME</span></div><p style="margin: 0; color: #DEDBD4; font-size: 15px">A AME, carteira digital da Americanas, quase não comprava mídia. Oferecia cashback no checkout das lojas e fechou parcerias com redes como Carrefour e postos de combustível para oferecer cashback à base deles.</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Funciona porque o parceiro já tem a atenção e a confiança do cliente, num momento em que ele está tomando uma decisão.</p></div><div style="border: 1.5px solid #F8BF52; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #F8BF52">Minha ideia para a Tric</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O manifesto da Tric já lista os momentos em que a vida a dois pede organização. Cada um tem um parceiro natural:</p><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><div style="border: 1px solid rgba(241,241,241,.16); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-weight: 500; color: #F8BF52; font-size: 15px">Mudança</p><p style="margin: 0; color: #DEDBD4; font-size: 14px">Aluguel e compra de imóvel, no dia do contrato.</p></div><div style="border: 1px solid rgba(241,241,241,.16); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-weight: 500; color: #F8BF52; font-size: 15px">Pet</p><p style="margin: 0; color: #DEDBD4; font-size: 14px">Planos de saúde pet. A Noh já tem a Dog Life.</p></div><div style="border: 1px solid rgba(241,241,241,.16); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-weight: 500; color: #F8BF52; font-size: 15px">Viagem</p><p style="margin: 0; color: #DEDBD4; font-size: 14px">Conta global e turismo. A Noh já tem a Nomad.</p></div><div style="border: 1px solid rgba(241,241,241,.16); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-weight: 500; color: #F8BF52; font-size: 15px">Casamento</p><p style="margin: 0; color: #DEDBD4; font-size: 14px">Listas de presente e assessorias.</p></div></div></div></div></article>
 </div>
 </section>
 
 <section id="s5" style="padding: 96px 24px; background: #151515">
 <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">05 · A campanha de lançamento</p>
-<h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(48px, 7vw, 84px); line-height: 1; letter-spacing: -0.045em">Férias <span class="amr" style="color: #F8BF52"><svg class="amr-k" aria-hidden="true" viewBox="0 0 750 180" preserveAspectRatio="xMidYMid meet"><g class="amr-a" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="amr-p" pathLength="1" d="M-30 130 C 180 130, 360 134, 418 104 C 460 80, 488 2, 536 22 C 590 46, 545 156, 478 140 C 424 127, 440 82, 490 86" stroke="#CF5A2C" stroke-width="15"/><path class="amr-p" pathLength="1" d="M-30 130 C 180 130, 360 134, 418 104 C 460 80, 488 2, 536 22 C 590 46, 545 156, 478 140 C 424 127, 440 82, 490 86" stroke="#F09062" stroke-width="3.5" opacity=".5" transform="translate(-2 -2.5)"/></g><g class="amr-b" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M490 86 C 522 90, 522 126, 554 138 C 602 154, 670 136, 790 130" stroke="#151515" stroke-width="25" style="stroke-dasharray:1"/><path class="amr-p" pathLength="1" d="M490 86 C 522 90, 522 126, 554 138 C 602 154, 670 136, 790 130" stroke="#CF5A2C" stroke-width="15"/><path class="amr-p" pathLength="1" d="M490 86 C 522 90, 522 126, 554 138 C 602 154, 670 136, 790 130" stroke="#F09062" stroke-width="3.5" opacity=".5" transform="translate(-2 -2.5)"/></g></svg>bem amarradas.</span></h2>
-<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #DEDBD4; max-width: 760px">Natal com as duas famílias, Ano-Novo com os amigos, férias das crianças, a viagem que ninguém fechou. O beta abre justo na temporada em que a vida a dois mais pede organização.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Um momento-evento</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O Tinder criou a Swipe Night e teve 26% mais matches que num domingo comum. Férias bem amarradas é a Swipe Night da Tric: uma temporada com começo e fim.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Um roteiro por momento</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Quem passa o Natal com qual família. A divisão das contas da viagem. A lista do Ano-Novo. Cada um vira um conteúdo, um briefing para creator e uma rotina pronta na Tric.</p></div>
-<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Ligada à indicação</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Cada casal que entra na temporada chama os amigos para o programa a quatro do Ano-Novo. A campanha alimenta a alavanca 1.</p></div>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">05 · A campanha de fim de ano</p>
+<h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -0.045em">Retrospectiva 2026,<br><span class="amr" style="color: #F8BF52"><svg class="amr-k" aria-hidden="true" style="width: 9.4em" viewBox="0 0 750 180" preserveAspectRatio="xMidYMid meet"><g class="amr-a" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="amr-p" pathLength="1" d="M-30 130 C 180 130, 360 134, 418 104 C 460 80, 488 2, 536 22 C 590 46, 545 156, 478 140 C 424 127, 440 82, 490 86" stroke="#CF5A2C" stroke-width="15"/><path class="amr-p" pathLength="1" d="M-30 130 C 180 130, 360 134, 418 104 C 460 80, 488 2, 536 22 C 590 46, 545 156, 478 140 C 424 127, 440 82, 490 86" stroke="#F09062" stroke-width="3.5" opacity=".5" transform="translate(-2 -2.5)"/></g><g class="amr-b" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M490 86 C 522 90, 522 126, 554 138 C 602 154, 670 136, 790 130" stroke="#151515" stroke-width="25" style="stroke-dasharray:1"/><path class="amr-p" pathLength="1" d="M490 86 C 522 90, 522 126, 554 138 C 602 154, 670 136, 790 130" stroke="#CF5A2C" stroke-width="15"/><path class="amr-p" pathLength="1" d="M490 86 C 522 90, 522 126, 554 138 C 602 154, 670 136, 790 130" stroke="#F09062" stroke-width="3.5" opacity=".5" transform="translate(-2 -2.5)"/></g></svg>contada pela Tric.</span></h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #DEDBD4; max-width: 760px">Dezembro é o mês das retrospectivas. Todo mundo posta a sua, e ninguém faz a do casal. A Tric está dentro da conversa dos dois, então é quem melhor pode contar o ano deles.</p>
+<div class="yr" aria-label="Um fio que atravessa os 12 meses do casal e fecha num nó em dezembro">
+<svg class="yr-svg" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path class="yr-path" pathLength="1" d="M0 40 C 50 30, 100 50, 150 40 S 250 30, 300 40 S 400 50, 450 40 S 550 30, 600 40 S 700 50, 750 40 S 850 30, 900 40 S 1000 50, 1050 40 S 1150 32, 1200 40" fill="none" stroke="#CF5A2C" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+<div class="yr-grid"><div class="yr-m" style="--i:0"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">jan</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">a fatura do Natal</span></div><div class="yr-m" style="--i:1"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">fev</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">Carnaval: quem vai pra onde</span></div><div class="yr-m" style="--i:2"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">mar</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">o IR do casal</span></div><div class="yr-m" style="--i:3"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">abr</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">Páscoa com qual família</span></div><div class="yr-m" style="--i:4"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">mai</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">dois Dias das Mães</span></div><div class="yr-m" style="--i:5"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">jun</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">a festa junina da escola</span></div><div class="yr-m" style="--i:6"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">jul</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">as férias de julho</span></div><div class="yr-m" style="--i:7"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">ago</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">dois Dias dos Pais</span></div><div class="yr-m" style="--i:8"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">set</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">o aniversário da sogra</span></div><div class="yr-m" style="--i:9"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">out</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">o fim de ano já pedindo plano</span></div><div class="yr-m" style="--i:10"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F1F1F1">nov</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">a Black Friday a dois</span></div><div class="yr-m" style="--i:11"><span class="yr-dot"></span><span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; color: #F8BF52">dez</span><span style="font-size: 12px; color: #BDB7AF; line-height: 1.3">a retrospectiva</span></div></div>
 </div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Distribuição dentro do produto</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Retrospectiva nasce para ser compartilhada. Cada card postado mostra a Tric para outro casal. É o loop de indicação da lista de espera, em forma de conteúdo.</p></div>
+<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Um momento com começo e fim</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">O Tinder criou a Swipe Night e teve 26% mais matches que num domingo comum. A retrospectiva é a Swipe Night da Tric: uma janela curta que todo mundo quer viver junto.</p></div>
+<div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Duas versões</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">Agora, um quiz rápido na lista de espera gera a retrospectiva. Em 2027, os casais do beta recebem a de verdade, montada a partir da própria conversa.</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Como a campanha roda</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 30px; height: 30px; border-radius: 999px; background: transparent; border: 1.5px solid #F8BF52; color: #F8BF52; display: grid; place-items: center; font-weight: 700; font-size: 14px">1</span><p style="margin: 0; color: #DEDBD4; font-size: 15px">O casal responde 5 perguntas na lista de espera.</p></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 30px; height: 30px; border-radius: 999px; background: #F8BF52; border: 1.5px solid #F8BF52; color: #151515; display: grid; place-items: center; font-weight: 700; font-size: 14px">2</span><p style="margin: 0; color: #DEDBD4; font-size: 15px">A Tric monta a retrospectiva dos dois, em formato de story.</p></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 30px; height: 30px; border-radius: 999px; background: transparent; border: 1.5px solid #F8BF52; color: #F8BF52; display: grid; place-items: center; font-weight: 700; font-size: 14px">3</span><p style="margin: 0; color: #DEDBD4; font-size: 15px">O casal posta e marca o par.</p></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 30px; height: 30px; border-radius: 999px; background: transparent; border: 1.5px solid #F8BF52; color: #F8BF52; display: grid; place-items: center; font-weight: 700; font-size: 14px">4</span><p style="margin: 0; color: #DEDBD4; font-size: 15px">Os amigos veem, riem e entram na lista.</p></div></div><p style="margin: 0; font-size: 14px; color: #BDB7AF">O protótipo abaixo é o passo 2. Faz a de vocês.</p></div>
+<div id="retro" class="retro" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; border: 1px solid rgba(241,241,241,.14); border-radius: 28px; padding: 36px; background: #1C1B1A"></div>
 </div>
 </section>
-
-<section id="s6" style="padding: 96px 24px; background: #461220">
+<section id="s6" class="knit" style="padding: 96px 24px; background: #461220">
 <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">06 · Construção de ativos de marca</p>
 <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">O novelo já existe. Falta deixar ele falar.</h2>
@@ -295,28 +239,77 @@ a{color:#F8BF52}a:hover{color:#F1A117}
 </div>
 <div style="border-top: 1px solid rgba(241,241,241,.22); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; color: #DEDBD4">
 <p style="margin: 0; font-weight: 500; color: #F8BF52">Um inimigo comum</p>
-<p style="margin: 0">O Nubank escolheu a burocracia dos bancos. A Tric pode escolher <span style="background: #F8BF52; color: #151515; border-radius: 4px; padding: 0 4px; font-weight: 400">a carga mental de quem organiza tudo sozinho.</span> É um tema que já mobiliza muita gente e conversa com o que a Ana defende desde a Noh: que a vida a dois funciona melhor entre iguais.</p>
+<p style="margin: 0">O Nubank escolheu a burocracia dos bancos. A Tric pode escolher dois. O primeiro é <span style="background: #F8BF52; color: #151515; border-radius: 4px; padding: 0 4px; font-weight: 400">a carga mental de quem organiza tudo sozinho</span>, tema que conversa com o que a Ana defende desde a Noh: a vida a dois funciona melhor entre iguais. O segundo é <span style="background: #F8BF52; color: #151515; border-radius: 4px; padding: 0 4px; font-weight: 400">o WhatsApp do casal que virou planilha</span>, onde quase toda conversa é conta, mercado e agenda. A Tric fica com a gestão e devolve a conversa para os dois.</p>
 </div>
 </div>
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">O sistema de marca em uma tela · proposta, não é o guia oficial da Tric</p><p style="margin: 0; color: #F1F1F1; max-width: 820px">A voz: a amiga do casal. Fofa no jeito, ácida no conteúdo. E uma regra que vale mais que qualquer frase: <span style="background: #F8BF52; color: #151515; border-radius: 4px; padding: 0 4px; font-weight: 400">a Tric nunca toma partido.</span> O humor é com os dois, nunca contra um.</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px"><div style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-weight: 500; color: #F8BF52">A Tric fala assim</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">"Anotei. Não vou falar nada. Mas anotei."</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">"Lembrei do aniversário da sua sogra. De nada. Fica entre nós."</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">"A fatura vence amanhã. Amo vocês, mas amo mais o nome limpo."</p></div><div style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-weight: 500; color: #F2D3DA">A Tric não fala assim</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">"Otimize a gestão financeira do seu relacionamento."</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">"Nossa IA revolucionária chegou."</p><p style="margin: 0; color: #DEDBD4; font-size: 15px">"Aproveite agora, por tempo limitado!"</p></div><div style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-weight: 500; color: #F8BF52">Formatos que se repetem</p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><strong style="color: #F1F1F1; font-weight: 500">Placar da semana</strong> · toda segunda</p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><strong style="color: #F1F1F1; font-weight: 500">Conquista do casal</strong> · a cada marco</p><p style="margin: 0; color: #DEDBD4; font-size: 15px"><strong style="color: #F1F1F1; font-weight: 500">Retrospectiva</strong> · todo dezembro</p></div></div></div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">Ilustração · três rascunhos de post no clima do feed da Tric (não são posts oficiais)</p>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="position: relative; overflow: hidden; flex: 1 1 260px; max-width: 340px; aspect-ratio: 4 / 5; box-sizing: border-box; background: #C9E1F7; color: #151515; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif"><p style="margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600">Placar da semana</p><p style="margin: 0; font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -0.03em">Quem mais tirou <span style="background: #D7F25A; padding: 0 4px">o lixo</span></p><div style="background: #F6D5C6; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 20px"><div style="display: flex; justify-content: space-between"><span>Léo</span><span>2</span></div><div style="height: 1px; background: rgba(21,21,21,.14)"></div><div style="display: flex; justify-content: space-between"><span>Bia</span><span>5</span></div></div><p style="margin: 0; font-size: 14px; font-weight: 400">Eu não julgo. Só anoto. (Léo, anotei.)</p><svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 18px; width: 100%; height: 120px"><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="#B4532F" stroke-width="9" stroke-linecap="round"/><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg></div>
-<div style="position: relative; overflow: hidden; flex: 1 1 260px; max-width: 340px; aspect-ratio: 4 / 5; box-sizing: border-box; background: #2F5B53; color: #F1F1F1; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif"><p style="margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: #D7F25A">Conquista do casal 🎉</p><p style="margin: 0; font-weight: 600; font-size: 32px; line-height: 1.05; letter-spacing: -0.03em">30 dias sem esquecer <span style="background: #D2552E; padding: 0 4px">nenhuma</span> conta.</p><p style="margin: 0; font-size: 14px; font-weight: 400">Quem lembrou fui eu. Mas podem postar como se tivesse sido vocês.</p><svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 18px; width: 100%; height: 120px"><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="#E9E2D3" stroke-width="9" stroke-linecap="round"/><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg></div>
-<div style="position: relative; overflow: hidden; flex: 1 1 260px; max-width: 340px; aspect-ratio: 4 / 5; box-sizing: border-box; background: #FFFFFF; color: #151515; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif"><p style="margin: 0; font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: -0.03em">Aniversário da sogra</p><div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 500"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 6px; background: #D7F25A; border: 2px solid #151515; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Presente comprado</div><div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 6px; background: #D7F25A; border: 2px solid #151515; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Restaurante reservado</div><div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 6px; border: 2px solid #151515; box-sizing: border-box"></span>Escrever cartão</div></div><p style="margin: 0; font-size: 15px; line-height: 1.4; font-weight: 400">Ok, o cartão é com vocês. <span style="background: #D7F25A; padding: 0 3px">E sem pedir pra IA montar o texto.</span> Eu tô de olho.</p><svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 18px; width: 100%; height: 120px"><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="#B4532F" stroke-width="9" stroke-linecap="round"/><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg></div>
+<div style="position: relative; overflow: hidden; flex: 1 1 260px; max-width: 340px; min-height: 420px; box-sizing: border-box; padding-bottom: 150px !important; background: #C9E1F7; color: #151515; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif"><p style="margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600">Placar da semana</p><p style="margin: 0; font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -0.03em">Quem mais tirou <span style="background: #D7F25A; padding: 0 4px">o lixo</span></p><div style="background: #F6D5C6; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 20px"><div style="display: flex; justify-content: space-between"><span>Léo</span><span>2</span></div><div style="height: 1px; background: rgba(21,21,21,.14)"></div><div style="display: flex; justify-content: space-between"><span>Bia</span><span>5</span></div></div><p style="margin: 0; font-size: 14px; font-weight: 400">Eu não julgo. Só anoto. (Léo, anotei.)</p><svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 18px; width: 100%; height: 120px"><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="#B4532F" stroke-width="9" stroke-linecap="round"/><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg></div>
+<div style="position: relative; overflow: hidden; flex: 1 1 260px; max-width: 340px; min-height: 420px; box-sizing: border-box; padding-bottom: 150px !important; background: #2F5B53; color: #F1F1F1; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif"><p style="margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: #D7F25A">Conquista do casal 🎉</p><p style="margin: 0; font-weight: 600; font-size: 32px; line-height: 1.05; letter-spacing: -0.03em">30 dias sem esquecer <span style="background: #D2552E; padding: 0 4px">nenhuma</span> conta.</p><p style="margin: 0; font-size: 14px; font-weight: 400">Quem lembrou fui eu. Mas podem postar como se tivesse sido vocês.</p><svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 18px; width: 100%; height: 120px"><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="#E9E2D3" stroke-width="9" stroke-linecap="round"/><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg></div>
+<div style="position: relative; overflow: hidden; flex: 1 1 260px; max-width: 340px; min-height: 420px; box-sizing: border-box; padding-bottom: 150px !important; background: #FFFFFF; color: #151515; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif"><p style="margin: 0; font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: -0.03em">Aniversário da sogra</p><div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 500"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 6px; background: #D7F25A; border: 2px solid #151515; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Presente comprado</div><div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 6px; background: #D7F25A; border: 2px solid #151515; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Restaurante reservado</div><div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 6px; border: 2px solid #151515; box-sizing: border-box"></span>Escrever cartão</div></div><p style="margin: 0; font-size: 15px; line-height: 1.4; font-weight: 400">Ok, o cartão é com vocês. <span style="background: #D7F25A; padding: 0 3px">E sem pedir pra IA montar o texto.</span> Eu tô de olho.</p><svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 18px; width: 100%; height: 120px"><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="#B4532F" stroke-width="9" stroke-linecap="round"/><path d="M-10 70 C 80 110, 150 105, 200 70 C 235 45, 225 15, 200 22 C 172 30, 178 72, 215 82 C 270 96, 330 60, 410 92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></svg></div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="s7" style="padding: 96px 24px; background: #151515">
+
+
+<section id="s8" class="knit" style="padding: 96px 24px; background: #461220">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">Quem sou eu</p>
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em">Caroline <span style="color: #F8BF52">Brotto</span></p>
+<div style="display: flex; flex-direction: column; gap: 16px; font-size: 19px; line-height: 1.6; color: #F1F1F1; max-width: 780px">
+<p style="margin: 0">Vim do copywriting e construí minha carreira em growth.</p>
+<p style="margin: 0">Gosto de conectar mundos que, à primeira vista, parecem opostos: criatividade e dados, estratégia e execução, marca e receita.</p>
+<p style="margin: 0">Pra isso, encaro marketing como um sistema interconectado, no qual a <em style="color: #F8BF52; font-style: italic">distribuição</em> pode se tornar uma das maiores vantagens competitivas de um negócio.</p>
+<p style="margin: 0">Agora, procuro meu próximo desafio. Se você está construindo um produto com ambição de mercado, vamos conversar.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px"><div style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(248,191,82,.14); display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8BF52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#F8BF52"/></svg></span><span style="font-size: 12px; color: #BDB7AF; letter-spacing: .1em">01</span></div><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: #F1F1F1">Estratégia de aquisição</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Escolher canais e montar o motor de crescimento.</p></div><div style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(248,191,82,.14); display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8BF52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><span style="font-size: 12px; color: #BDB7AF; letter-spacing: .1em">02</span></div><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: #F1F1F1">Posicionamento e narrativa</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Transformar diferencial em preferência.</p></div><div style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(248,191,82,.14); display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8BF52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span><span style="font-size: 12px; color: #BDB7AF; letter-spacing: .1em">03</span></div><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: #F1F1F1">Geração de demanda</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Marca e conteúdo que viram pipeline.</p></div><div style="background: rgba(14,12,12,.45); border: 1px solid rgba(241,241,241,.16); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(248,191,82,.14); display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8BF52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><span style="font-size: 12px; color: #BDB7AF; letter-spacing: .1em">04</span></div><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: #F1F1F1">Operação enxuta com IA</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Fazer mais com um time pequeno.</p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://cvcarolinebrotto.vercel.app/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #F8BF52; color: #151515; font-size: 15px; font-weight: 400; text-decoration: none">Ver meus resultados</a>
+</div>
+</div>
+</section>
+
+<section id="fontes" style="padding: 72px 24px 96px; background: #151515">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Links e fontes usadas para compor este material</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; font-size: 15px; color: #DEDBD4">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-weight: 500; color: #F1F1F1">Podcasts</p>
+<p style="margin: 0"><a href="https://www.youtube.com/watch?v=jKJylyVhsEI">Entrevista com Ana Zucato (YouTube)</a></p>
+<p style="margin: 0"><a href="https://www.youtube.com/watch?v=SWbrzNxBJ-Q">Deep Growth #109: Playbook de growth na Globo, AME e Manual, com Marcos Caringi</a> (Growth Leaders Academy, mar/2026)</p>
+<p style="margin: 8px 0 0; font-weight: 500; color: #F1F1F1">Livro</p>
+<p style="margin: 0">Traction, de Gabriel Weinberg e Justin Mares (o método Bullseye)</p>
+<p style="margin: 8px 0 0; font-weight: 500; color: #F1F1F1">Cases estudados</p>
+<p style="margin: 0">Nubank, Airbnb, Notion, Dropbox, Tinder, Duolingo e Calm, a partir do material de estudo da Growth Leaders Academy. As boas práticas aparecem ao longo do plano.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-weight: 500; color: #F1F1F1">Notícias e dados</p>
+<p style="margin: 0">Muse e ChatGPT Dot no Brasil: Startups, Tecnoblog e Meta (dez/2026)</p>
+<p style="margin: 0">Parcerias da Noh com Dog Life e Nomad: Startups</p>
+<p style="margin: 0">Downloads da Noh: Realistic Optimist</p>
+<p style="margin: 0">Conty: <a href="https://appconty.com/">appconty.com</a></p>
+<p style="margin: 0">Tric: <a href="https://tric.bot/">tric.bot</a>, manifesto, Instagram e posts da Ana e da Julia</p>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<div class="kw" id="kw" aria-hidden="true"><div class="kw-in"></div></div>
+<section id="s7" class="dive" aria-hidden="true" style="padding: 0 24px 96px; background: #151515">
+<button type="button" id="diveOut" class="dive-x" aria-label="Voltar para as alavancas" style="all: unset; cursor: pointer; position: fixed; top: 16px; right: 16px; z-index: 20; padding: 10px 18px; border-radius: 999px; background: #F1F1F1; color: #151515; font-weight: 500; font-size: 14px">← Voltar</button>
+<div class="tun" id="tun"><div class="tstage" id="tunStage" aria-hidden="true"></div></div>
 <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">07 · Creators e influencers</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Mergulho · a alavanca principal</p>
 <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">A maior alavanca: casais que usam e mostram.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 14px; color: #DEDBD4">
 <p style="margin: 0">A própria Ana já apontou o caminho. Num post, ela pediu casais criadores de conteúdo para fazer UGC da Tric: gente criativa, que fale de IA ou queira começar, com seguidores não importando. E ofereceu stock options, além de dinheiro, para quem entrar no time.</p>
-<p style="margin: 0">Esta seção transforma esse pedido num sistema: duas categorias de perfis, uma operação inspirada na Manual (healthtech que cresce no Brasil com mídia paga, influência e criatividade) e um CRM para ninguém se perder no caminho.</p>
+<p style="margin: 0">Este mergulho transforma esse pedido num sistema: duas categorias de perfis, uma operação inspirada na Manual (healthtech que cresce no Brasil com mídia paga, influência e criatividade) e um CRM para ninguém se perder no caminho.</p>
 </div>
 <div style="background: #461220; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">O que a Ana pediu no post</p>
@@ -360,6 +353,7 @@ a{color:#F8BF52}a:hover{color:#F1A117}
 <div style="background: #1C1B1A; border: 1px solid rgba(241,241,241,.12); border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; min-height: 150px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Etapa <span id="stepN">1</span> de 7 · <span id="stepTitle"></span></p>
 <p style="margin: 0; color: #DEDBD4; max-width: 860px; white-space: pre-line"><span id="stepText"></span></p>
+<p style="margin: 0; font-size: 14px; color: #BDB7AF">Os critérios, a cadência e as metas de cada etapa eu abro num café.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <div style="background: #1C1B1A; border: 1px solid rgba(241,241,241,.12); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
@@ -377,64 +371,15 @@ a{color:#F8BF52}a:hover{color:#F1A117}
 </div>
 </div>
 </section>
-
-<section id="s8" style="padding: 96px 24px; background: #461220">
-<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #F2D3DA; font-weight: 400">Quem escreveu</p>
-<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em">Caroline <span style="color: #F8BF52">Brotto</span></p>
-<div style="display: flex; flex-direction: column; gap: 16px; font-size: 19px; line-height: 1.6; color: #F1F1F1; max-width: 780px">
-<p style="margin: 0">Vim do copywriting e construí minha carreira em growth. Hoje, meu trabalho é fazer bons produtos ganharem mercado.</p>
-<p style="margin: 0">Atuo com startups e scale-ups em que aquisição é motor de crescimento. Uso marca e narrativa para gerar demanda, criar preferência e transformar atenção em pipeline.</p>
-<p style="margin: 0">Fui a primeira pessoa do marketing de uma startup de crescimento acelerado. Construí e operei sozinha a aquisição nos primeiros 15 meses. Nesse período, o MRR cresceu <span style="color: #F8BF52; font-weight: 500">+600% YoY</span> (dez/24 a dez/25), com cerca de <span style="color: #F8BF52; font-weight: 500">95% da demanda</span> gerada por canais liderados pelo marketing, praticamente sem outbound ou mídia paga. Feito raro para um SaaS.</p>
-<p style="margin: 0">Ao longo dos 2 anos em que estive na empresa, o MRR cresceu <span style="color: #F8BF52; font-weight: 500">25x</span>, com um marketing bastante enxuto.</p>
-<p style="margin: 0">Agora, estou buscando meu próximo desafio para construir um case ainda mais relevante.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 1px solid rgba(241,241,241,.22)">
-<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px">Estratégia de aquisição</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Escolher canais e montar o motor de crescimento.</p></div>
-<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px">Posicionamento e narrativa</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Transformar diferencial em preferência.</p></div>
-<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px">Geração de demanda</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Marca e conteúdo que viram pipeline.</p></div>
-<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px">Operação enxuta com IA</p><p style="margin: 0; font-size: 14px; color: #DEDBD4; font-weight: 400">Fazer mais com um time pequeno.</p></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://cvcarolinebrotto.vercel.app/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #F8BF52; color: #151515; font-size: 15px; font-weight: 400; text-decoration: none">Ver meu currículo</a>
-</div>
-</div>
-</section>
-
-<section id="fontes" style="padding: 72px 24px 96px; background: #151515">
-<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Links e fontes usadas para compor este material</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; font-size: 15px; color: #DEDBD4">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-weight: 500; color: #F1F1F1">Podcasts</p>
-<p style="margin: 0"><a href="https://www.youtube.com/watch?v=jKJylyVhsEI">Entrevista com Ana Zucato (YouTube)</a></p>
-<p style="margin: 0"><a href="https://www.youtube.com/watch?v=SWbrzNxBJ-Q">Deep Growth #109: Playbook de growth na Globo, AME e Manual, com Marcos Caringi</a> (Growth Leaders Academy, mar/2026)</p>
-<p style="margin: 8px 0 0; font-weight: 500; color: #F1F1F1">Livro</p>
-<p style="margin: 0">Traction, de Gabriel Weinberg e Justin Mares (o método Bullseye)</p>
-<p style="margin: 8px 0 0; font-weight: 500; color: #F1F1F1">Cases estudados</p>
-<p style="margin: 0">Nubank, Airbnb, Notion, Dropbox, Tinder, Duolingo e Calm, a partir do material de estudo da Growth Leaders Academy. As boas práticas aparecem ao longo do plano.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-weight: 500; color: #F1F1F1">Notícias e dados</p>
-<p style="margin: 0">Muse e ChatGPT Dot no Brasil: Startups, Tecnoblog e Meta (dez/2026)</p>
-<p style="margin: 0">Parcerias da Noh com Dog Life e Nomad: Startups</p>
-<p style="margin: 0">Downloads da Noh: Realistic Optimist</p>
-<p style="margin: 0">Conty: <a href="https://appconty.com/">appconty.com</a></p>
-<p style="margin: 0">Tric: <a href="https://tric.bot/">tric.bot</a>, manifesto, Instagram e posts da Ana e da Julia</p>
-</div>
-</div>
-</div>
-</section>
-
 </main>
 
 <script>var D={
 CH: [
 ['Centro · ativar', 'Indicação', 'O motor principal. A Tric não funciona sozinha, então todo cadastro já traz a segunda pessoa.', 0, 'Programa a quatro (a Tric organizando planos com outros casais), recompensa em créditos de uso para os dois casais e placar da semana pronto para os stories.', 'Convites por casal e porcentagem de casais completos, com os dois usando.'],
 ['Centro · ativar', 'Conteúdo próprio', 'Redes da Tric com personagem e voz. É onde a marca vira ativo.', 0, 'A Tric como personagem: reagindo a trends no mesmo dia, roteiros planejados por semana e uma grande campanha por temporada.', 'Alcance orgânico, salvamentos e cadastros que vêm do perfil.'],
-['Centro · ativar', 'Creators e influência', 'Casais que usam e mostram, com mídia paga em redes sociais impulsionando os melhores vídeos.', 0, 'O pipeline da seção 07: garimpo com IA, nota pelos critérios da Ana, duas semanas usando a Tric e os melhores vídeos virando anúncio.', 'Custo por casal ativado vindo de cada creator e rendimento dos vídeos como anúncio.'],
+['Centro · ativar', 'Creators e influência', 'Casais que usam e mostram, com mídia paga em redes sociais impulsionando os melhores vídeos.', 0, 'O pipeline do mergulho na alavanca 2: garimpo com IA, nota pelos critérios da Ana, duas semanas usando a Tric e os melhores vídeos virando anúncio.', 'Custo por casal ativado vindo de cada creator e rendimento dos vídeos como anúncio.'],
 ['Centro · ativar', 'Parcerias', 'Os momentos de virada do casal: mudança, pet, viagem, casamento.', 0, 'Começar pelos parceiros que a Noh já tem (Dog Life e Nomad) e abrir duas conversas novas: mudança e casamento.', 'Cadastros por parceiro e custo de aquisição perto de zero.'],
-['Meio · testar', 'Quiz gamificado', '"Quem carrega a casa?", com um pouco de mídia para dar o empurrão.', 1, 'Quiz rápido para o casal fazer junto, com resultado pronto para compartilhar e um convite para a fila no final. Verba pequena para impulsionar.', 'Compartilhamentos por resultado e cadastros vindos do quiz.'],
+['Meio · testar', 'Quiz gamificado', 'A retrospectiva do casal, com um pouco de mídia para dar o empurrão.', 1, 'É o protótipo da seção 05: quiz rápido para o casal, resultado pronto para compartilhar e um convite para a fila no final. Verba pequena para impulsionar.', 'Compartilhamentos por resultado e cadastros vindos do quiz.'],
 ['Meio · testar', 'CRM', 'Régua para a base da Noh e para nutrir a fila de espera.', 1, 'Régua curta para casais da Noh e para ativar o segundo do casal, testando quatro objeções e ficando com a que converte.', 'Conversão por mensagem e taxa de descadastro.'],
 ['Meio · testar', 'Comunidade', 'AImigas e os casais do beta.', 1, 'Usar as AImigas e os casais do beta como primeiros embaixadores e como fonte de histórias reais para o conteúdo.', 'Indicações vindas da comunidade e histórias que viram post.'],
 ['Meio · testar', 'Imprensa', 'O gancho da Muse: todo jornalista que cobre o lançamento precisa de um ângulo brasileiro.', 1, 'Pitch com o ângulo do momento: os agentes chegaram, e a Tric é a brasileira feita para dois. A Ana como porta-voz.', 'Matérias publicadas e picos de cadastro depois de cada uma.'],
@@ -445,13 +390,25 @@ CH: [
 COL: [['#F8BF52', '#151515'], ['#8A2440', '#F1F1F1'], ['#3A3633', '#DEDBD4']],
 TN: ['o centro do alvo (canais para ativar)', 'o meio do alvo (canais para testar)', 'o anel de fora (canais para depois)'],
 ST: [
-['Garimpar', 'Uma IA procura casais que já postam sobre rotina a dois, divisão de tarefas, contas da casa e agenda dos filhos. É o que a Manual faz ligando uma IA ao marketplace de creators do Instagram.'],
-['Dar nota', 'Os critérios do post da Ana viram uma nota de 0 a 2 em quatro pontos: vida a dois de verdade no conteúdo, fala de rotina ou IA, ideia própria e comentários de gente real. Quem soma 6 ou mais segue para a abordagem.'],
-['Abordar', 'Uma cadência curta, com cara de convite:\nDia 0 · DM citando um vídeo específico do casal, com convite para o beta.\nDia 2 · e-mail com a proposta: dinheiro, stock options e o que se espera.\nDia 5 · um vídeo de outro casal usando a Tric.\nDia 10 · último toque, com porta aberta para a próxima turma.'],
-['Usar a Tric', 'Duas semanas usando a Tric no beta antes de gravar qualquer coisa. Quem usa de verdade grava com verdade, e o público percebe a diferença.'],
-['Criar', 'Briefing por tier: creators pequenos recebem um briefing e rodam; influencers médios recebem roteiro no tom deles; nomes grandes viram projeto. Cada casal grava do seu jeito, sem roteiro único.'],
-['Rodar como anúncio', 'Os melhores vídeos viram mídia paga nas redes sociais. Hoje, criativo bom é o que mais pesa no algoritmo da Meta, e vídeo de casal real é o melhor criativo que a Tric pode ter.'],
-['Medir e subir de tier', 'Três números: casais creators que ainda usam a Tric 30 dias depois, custo por casal ativado (os dois usando) vindo de cada creator, e quanto rendem os vídeos que viraram anúncio. Quem performa sobe de tier.']
+['Garimpar', 'Uma IA acha os casais que já postam sobre a rotina a dois.'],
+['Dar nota', 'Os critérios do post da Ana viram uma nota. Quem passa da régua segue para a abordagem.'],
+['Abordar', 'Uma cadência curta, com cara de convite para o beta.'],
+['Usar a Tric', 'Duas semanas usando antes de gravar qualquer coisa. Quem usa de verdade grava com verdade.'],
+['Criar', 'Briefing por tier, sem roteiro único. Cada casal grava do seu jeito.'],
+['Rodar como anúncio', 'Os melhores vídeos viram mídia paga. Vídeo de casal real é o melhor criativo que a Tric pode ter.'],
+['Medir e subir de tier', 'Três números decidem quem sobe de tier.']
+],
+RQ: [
+['Quem lembra de pagar as contas da casa?', [['Eu. Sempre eu.', 2, 'Contas: uma pessoa lembrou de tudo. Não vou dizer quem. Mas anotei.'], ['Pior que é ele(a)', 1, 'Contas: tem um herói das contas nesse casal. E a outra pessoa sabe disso.'], ['O lembrete do celular', 1, 'Contas: quem pagou mesmo foi o lembrete do celular. Ele merece um Pix.']]],
+['Quantos "amor, você viu minha mensagem?" por semana?', [['Zero, a gente se lê', 0, 'Mensagens: todas lidas. Eu vi. Eu vejo tudo.'], ['Uns três', 1, '"Amor, você viu?": uns 150 no ano. Eu vi todos.'], ['Perdi a conta', 2, '"Amor, você viu?": mais de 500 no ano. Ninguém viu. Eu vi.']]],
+['A viagem de 2026...', [['Saiu como planejado', 0, 'Viagem: saiu como planejado. Anotei pra posteridade.'], ['Saiu, depois de 4 planilhas', 1, 'Viagem: saiu, depois de 4 planilhas. Na próxima, a planilha sou eu.'], ['Ainda está no grupo "viagem 2026 🌴"', 2, 'Viagem: segue no grupo "viagem 2026 🌴". Já é 2027, gente.']]],
+['Onde foi o Natal?', [['Na família de um, o outro cedeu', 1, 'Natal: alguém cedeu esse ano. Ano que vem é a vez do outro. Eu anotei.'], ['Ceia numa, almoço na outra', 2, 'Natal: ceia numa família, almoço na outra. Três pavês no mesmo dia.'], ['A gente fugiu das duas', 0, 'Natal: vocês fugiram das duas famílias. Segredo meu e de vocês.']]],
+['A discussão que mais se repetiu em 2026:', [['O que a gente vai jantar?', 1, 'Discussão do ano: o que jantar. Em 2027, eu sugiro antes da fome.'], ['A louça na pia', 2, 'Discussão do ano: a louça. Eu não tomo partido. Mas tenho o placar.'], ['Qual série a gente vai ver', 1, 'Discussão do ano: qual série ver. Vocês passaram mais tempo escolhendo do que assistindo.']]]
+],
+RA: [
+['Casal planilha', 'Vocês já se viram bem. Em 2027, eu tiro o peso de quem lembra de tudo.'],
+['Casal "depois a gente vê"', 'O "depois" chegou. Em 2027, eu lembro antes de vocês precisarem lembrar.'],
+['Casal sobrevivente', 'Vocês sobreviveram a 2026. Amo vocês. Em 2027, deixa comigo.']
 ],
 SB: ['#461220', '#6A1F2C', '#8A2E33', '#A8473A', '#C66A3F', '#DE9548', '#F8BF52'],
 CR: [
@@ -487,42 +444,31 @@ document.querySelectorAll('[data-ck]').forEach(function(btn){
 var pw=$('pw');
 if(pw){
   document.querySelectorAll('[data-pf]').forEach(function(z){
-    z.addEventListener('pointerenter',function(){ pw.classList.remove('pw-fl','pw-fr'); pw.classList.add(z.getAttribute('data-pf')==='l'?'pw-fl':'pw-fr'); });
+    z.addEventListener('pointerenter',function(){ pw.classList.remove('tl','tr'); pw.classList.add(z.getAttribute('data-pf')==='l'?'tl':'tr'); });
   });
-  pw.addEventListener('pointerleave',function(){ pw.classList.remove('pw-fl','pw-fr'); });
+  pw.addEventListener('pointerleave',function(){ pw.classList.remove('tl','tr'); });
 }
 
-// channel ring
-function along(p,a){var u=Math.max(0,Math.min(p.length-1,a*2));var i=Math.min(p.length-2,Math.floor(u));var t=u-i;var p0=p[Math.max(0,i-1)],p1=p[i],p2=p[i+1],p3=p[Math.min(p.length-1,i+2)];return 0.5*(2*p1+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t);}
-var CH=D.CH, COL=D.COL, n=CH.length, ring=0, held=false;
-var PX=[0,0.56,1.02,1.36,1.62,1.78],PZ=[0,-0.28,-0.62,-1.0,-1.35,-1.6],PT=[0,34,56,72,82,88],PF=[1,1,1,0.97,0.85,0],PS=[1,1,1,1.06,1.18,1.3],W=260;
+// channel radar
+var CH=D.CH, n=CH.length, ring=0, held=false;
 function wrap(v){return ((v%n)+n)%n;}
-var ringEl=$('ring'), cards=[];
+var ANG=[[320,40,140,220],[300,60,120,240],[0,180,90]], RAD=[9,27,44], cnt=[0,0,0], dots=[];
+var radarEl=$('stage');
 CH.forEach(function(ch,i){
-  var b=document.createElement('button'); b.type='button'; b.tabIndex=-1;
-  b.style.cssText='all: unset; cursor: pointer; position: absolute; left: 0; top: 0; width: 260px; height: 320px; box-sizing: border-box; padding: 26px; border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 24px 48px rgba(0,0,0,.35); transition: transform 1.4s cubic-bezier(.08,.82,.17,1), opacity 1.4s cubic-bezier(.08,.82,.17,1); backface-visibility: hidden; background:'+COL[ch[3]][0]+'; color:'+COL[ch[3]][1];
-  b.innerHTML='<span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; opacity: 0.8"></span><span style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: \'Inter\', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: -0.03em"></span><span style="font-size: 15px; line-height: 1.5; font-weight: 400; opacity: 0.88"></span></span>';
-  var sp=b.querySelectorAll('span'); sp[0].textContent=ch[0]; sp[2].textContent=ch[1]; sp[3].textContent=ch[2];
-  b.addEventListener('click',function(){ var d=wrap(i-ring); if(d>n/2) d-=n; if(d!==0){ ring+=d; drawRing(); } });
-  ringEl.appendChild(b); cards.push(b);
+  var t=ch[3], a=ANG[t][cnt[t]++]*Math.PI/180, cx=50+RAD[t]*Math.cos(a), flip=t===2?cx>50:cx<50;
+  var b=document.createElement('button'); b.type='button'; b.className='rdot'; b.setAttribute('aria-label',ch[1]);
+  b.style.cssText='all: unset; cursor: pointer; position: absolute; left: '+(50+RAD[t]*Math.cos(a)).toFixed(1)+'%; top: '+(50+RAD[t]*Math.sin(a)).toFixed(1)+'%; transform: translate('+(flip?'calc(-100% + 9px)':'-9px')+', -50%); display: flex; flex-direction: '+(flip?'row-reverse':'row')+'; align-items: center; gap: 8px; z-index: 2';
+  b.innerHTML='<span style="display: flex; align-items: center; justify-content: center; flex: none; width: 22px; height: 22px; border-radius: 999px; color: #151515; font-size: 11px; font-weight: 700; background: '+(t===0?'#F8BF52':t===1?'#C2456A':'#8C847D')+'; transition: all .4s">'+(i+1)+'</span><span style="font-size: 12px; font-weight: 500; white-space: nowrap; color: #DEDBD4; background: rgba(21,21,21,.7); padding: 2px 6px; border-radius: 6px; transition: color .4s"></span>';
+  b.lastChild.textContent=ch[1]; b.style.setProperty('--pd',((((ANG[t][cnt[t]-1]+90)%360)/360)*6).toFixed(2)+'s');
+  function pick(){ if(i!==wrap(ring)){ ring=i; drawRing(); } }
+  b.addEventListener('click',pick); b.addEventListener('pointerenter',pick); b.addEventListener('focus',pick);
+  radarEl.appendChild(b); dots.push(b);
 });
 function drawRing(){
-  cards.forEach(function(b,i){
-    var q=wrap(i-ring+n/2)-n/2, a=Math.abs(q), s=q<0?-1:1;
-    var x=s*along(PX,a)*W, z=along(PZ,a)*W, turn=-s*along(PT,a), st=along(PS,a), op=Math.max(0,Math.min(1,along(PF,a)));
-    b.style.transform='translate(-50%, -50%) translate3d('+x.toFixed(1)+'px, 0, '+z.toFixed(1)+'px) rotateY('+turn.toFixed(1)+'deg) scaleX('+st.toFixed(3)+')';
-    b.style.opacity=op.toFixed(3); b.style.zIndex=100-Math.round(a*10); b.style.pointerEvents=op>0.05?'auto':'none';
-    b.setAttribute('aria-hidden', a>0.4);
-  });
-  var f=CH[wrap(ring)], t=f[3];
-  $('ringPos').textContent=String(wrap(ring)+1).padStart(2,'0');
-  $('ringLabel').textContent=f[1]+' · '+f[0];
-  $('glow').style.background='radial-gradient(closest-side, '+COL[t][0]+', transparent)';
-  $('tierName').textContent=D.TN[t];
-  $('bIn').style.background=t===0?'#F8BF52':'rgba(248,191,82,.22)'; $('bIn').style.color=t===0?'#151515':'#BDB7AF';
-  $('bMid').style.background=t===1?'#8A2440':'rgba(70,18,32,.35)';
-  $('bOut').style.background=t===2?'rgba(94,88,83,.6)':'transparent'; $('bOut').style.borderColor=t===2?'#DEDBD4':'rgba(241,241,241,.18)';
-  $('chTitle').textContent=f[1];
+  var k=wrap(ring), f=CH[k], t=f[3];
+  dots.forEach(function(b,i){ var on=i===k, d=b.firstChild; d.style.width=d.style.height=on?'28px':'22px'; d.style.boxShadow=on?'0 0 0 8px rgba(248,191,82,.25)':'none'; b.lastChild.style.color=on?'#F8BF52':'#DEDBD4'; b.style.zIndex=on?5:2; b.setAttribute('aria-pressed',on); });
+    $('ringPos').textContent=String(k+1).padStart(2,'0');
+  $('chTier').textContent=f[0]; $('chTitle').textContent=f[1]; $('chNote').textContent=f[2];
   $('chHowLabel').textContent=t===2?'Por que não agora':'Como eu faria';
   $('chMeasureLabel').textContent=t===2?'Quando reconsiderar':'Como medir';
   $('chHow').textContent=f[4]; $('chMeasure').textContent=f[5];
@@ -530,8 +476,59 @@ function drawRing(){
 drawRing();
 $('prev').addEventListener('click',function(){ring--;drawRing();});
 $('next').addEventListener('click',function(){ring++;drawRing();});
-var stage=$('stage');
-stage.addEventListener('pointerenter',function(){held=true;}); stage.addEventListener('pointerleave',function(){held=false;});
+radarEl.addEventListener('pointerenter',function(){held=true;}); radarEl.addEventListener('pointerleave',function(){held=false;});
+
+function tunnelInit(D){
+var dive=document.getElementById('s7'), tun=document.getElementById('tun'), st=document.getElementById('tunStage');
+if(!dive||!tun||!st||st.getAttribute('data-on')) return; st.setAttribute('data-on','1');
+var N=18, GAP=440, rings=[], texts=[], ST=D.ST;
+var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+var sm=function(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v);};
+var COLS=[['#CF5A2C','#F09062'],['#8A2440','#C2456A'],['#F8BF52','#FFE3A3']];
+for(var i=0;i<N;i++){ var c=COLS[i%3], r=document.createElement('div'); r.className='tring';
+  r.innerHTML='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="'+c[0]+'" stroke-width="'+(i%3===2?5:11)+'"/><circle cx="100" cy="100" r="88" fill="none" stroke="'+c[1]+'" stroke-width="2.5" stroke-opacity=".5" transform="translate(-1.5 -1.5)"/><path d="M188 100 C 196 112, 190 126, 178 124" fill="none" stroke="'+c[0]+'" stroke-width="'+(i%3===2?5:11)+'" stroke-linecap="round"/></svg>';
+  st.appendChild(r); rings.push(r); }
+var hint=document.createElement('div'); hint.className='thint'; hint.innerHTML='Role para atravessar o novelo <span>↓</span>'; st.appendChild(hint);
+ST.forEach(function(s,k){ var t=document.createElement('div'); t.className='ttxt';
+  t.innerHTML='<span class="ttn">'+String(k+1).padStart(2,'0')+' / 07 · o pipeline</span><span class="ttz"><span class="tti">'+esc(s[0])+'</span></span><p>'+esc(s[1])+'</p>';
+  st.appendChild(t); texts.push(t); });
+var cover=document.createElement('div'); cover.className='tcover'; st.appendChild(cover);
+var frame=function(){ var max=tun.offsetHeight-dive.clientHeight; var p=max>0?Math.min(1,Math.max(0,dive.scrollTop/max)):0;
+  var cam=p*(N-1)*GAP;
+  for(var i=0;i<N;i++){ var z=-i*GAP+cam, o=z>120?Math.max(0,1-(z-120)/320):Math.max(0,Math.min(1,(z+GAP*7)/(GAP*3)));
+    rings[i].style.transform='translate(-50%,-50%) translateZ('+z.toFixed(0)+'px) rotate('+(i*31+p*120).toFixed(1)+'deg)'; rings[i].style.opacity=o.toFixed(3); }
+  hint.style.opacity=(1-sm(p/0.04)).toFixed(3);
+  texts.forEach(function(t,k){ var a=0.06+k*0.12, b=a+0.095, e=sm((p-a)/0.03), x=sm((p-b)/0.03);
+    t.style.opacity=(e*(1-x)).toFixed(3); t.querySelector('.tti').style.transform='translateY('+((1-e)*110).toFixed(1)+'%)'; t.style.transform='translateY('+(-x*10).toFixed(1)+'px)'; });
+  var cv=sm((p-0.9)/0.1); cover.style.clipPath='circle('+(cv*75).toFixed(2)+'% at 50% 50%)'; };
+dive.addEventListener('scroll',function(){ requestAnimationFrame(frame); },{passive:true});
+window.addEventListener('resize',frame); frame();
+}
+tunnelInit(D);
+// dive: zoom through a knitted hole
+var dive=$('s7'), diveBtn=$('diveIn'), kw=$('kw'), zw=$('zwrap'), busy=false;
+if(dive&&diveBtn){
+  function setK(c){ kw.className='kw'+(c?' '+c:''); }
+  function setZ(c){ zw.className='zwrap'+(c?' '+c:''); }
+  diveBtn.addEventListener('click',function(){
+    if(busy) return; busy=true;
+    var r=diveBtn.getBoundingClientRect(), hx=(r.left+24)+'px', hy=(r.top+r.height/2)+'px';
+    kw.style.setProperty('--hx',hx); kw.style.setProperty('--hy',hy);
+    zw.style.setProperty('--ox',hx); zw.style.setProperty('--oy',(r.top+r.height/2+window.scrollY)+'px');
+    setK(''); void kw.offsetWidth; setZ('zin'); setK('kin');
+    setTimeout(function(){ setZ(''); dive.scrollTop=0; dive.classList.add('on'); dive.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; setK('kfade'); },760);
+    setTimeout(function(){ setK(''); busy=false; },1300);
+  });
+  function out(){
+    if(busy||!dive.classList.contains('on')) return; busy=true;
+    setK('kshow'); dive.classList.remove('on'); dive.setAttribute('aria-hidden','true'); document.body.style.overflow='';
+    setTimeout(function(){ setZ('zhold'); },320);
+    setTimeout(function(){ void zw.offsetWidth; setZ('zout'); setK('kshrink'); },370);
+    setTimeout(function(){ setZ(''); setK(''); busy=false; },1250);
+  }
+  $('diveOut').addEventListener('click',out);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') out(); });
+}
 
 // creators CRM
 var ST=D.ST, SB=D.SB, CR=D.CR, crm=[0,0,1,1,2,3,4,5], moved=-1, tick=0, step=0, stepAuto=true;
@@ -569,13 +566,64 @@ function drawCrm(){
 drawCrm();
 
 if(!reduced){
-  setInterval(function(){ if(!held){ ring++; drawRing(); } },3800);
   setInterval(function(){
     var k=tick%crm.length; crm[k]=crm[k]>=6?0:crm[k]+1; moved=k; tick++;
     if(stepAuto) step=crm[k];
     drawCrm();
   },2600);
 }
+
+function storyPng(type, close, lines) {
+const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+const g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, '#461220'); g.addColorStop(.55, '#8A2440'); g.addColorStop(1, '#CF5A2C'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+x.strokeStyle = 'rgba(248,191,82,.08)'; x.lineWidth = 6; x.lineCap = 'round';
+for (let yy = 0; yy < 1920; yy += 78) for (let xx = 0; xx < 1080; xx += 66) { x.beginPath(); x.moveTo(xx + 6, yy + 9); x.quadraticCurveTo(xx + 20, yy + 45, xx + 33, yy + 69); x.moveTo(xx + 60, yy + 9); x.quadraticCurveTo(xx + 46, yy + 45, xx + 33, yy + 69); x.stroke(); }
+const wrapT = (t, maxW, font) => { x.font = font; const w = t.split(' '); const out = []; let l = ''; w.forEach((p) => { const tt = l ? l + ' ' + p : p; if (x.measureText(tt).width > maxW && l) { out.push(l); l = p; } else l = tt; }); if (l) out.push(l); return out; };
+let y = 220; x.fillStyle = '#F8BF52'; x.font = '600 40px Inter, sans-serif'; x.fillText('🧶 RETROSPECTIVA 2026', 90, y);
+y += 110; x.fillStyle = '#F1F1F1'; x.font = '400 46px Inter, sans-serif'; x.fillText('Vocês são:', 90, y);
+y += 20; wrapT(type, 900, '800 104px Inter, sans-serif').forEach((l) => { y += 110; x.font = '800 104px Inter, sans-serif'; x.fillText(l, 90, y); });
+y += 40; wrapT(close, 900, '400 44px Inter, sans-serif').forEach((l) => { y += 60; x.font = '400 44px Inter, sans-serif'; x.fillText(l, 90, y); });
+y += 70; lines.forEach((t) => { const ls = wrapT(t, 860, '400 40px Inter, sans-serif'); const h = ls.length * 54 + 40; x.fillStyle = 'rgba(21,21,21,.35)'; x.beginPath(); if (x.roundRect) x.roundRect(80, y, 920, h, 28); else x.rect(80, y, 920, h); x.fill(); x.fillStyle = '#F1F1F1'; ls.forEach((l, k) => { x.font = '400 40px Inter, sans-serif'; x.fillText(l, 110, y + 64 + k * 54); }); y += h + 24; });
+x.fillStyle = 'rgba(241,241,241,.7)'; x.font = '400 30px Inter, sans-serif'; x.fillText('Protótipo de Caroline Brotto · não é um produto da Tric', 90, 1840);
+return c.toDataURL('image/png');
+}
+// retrospectiva
+(function(){
+  var root=$('retro'); if(!root) return;
+  var RQ=D.RQ, r=[-1,-1,-1,-1,-1], sl=0;
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function state(){ var n=r.filter(function(v){return v>=0;}).length, done=n===5; var score=done?r.reduce(function(a,v,qi){return a+RQ[qi][1][v][1];},0):0; return {n:n,done:done,ra:D.RA[score<=3?0:score<=6?1:2],lines:done?r.map(function(v,qi){return RQ[qi][1][v][2];}):[]}; }
+  function storyHTML(){
+    var S=state(), bars='', body;
+    for(var k=0;k<4;k++){ var on=S.done&&k<=sl; bars+='<span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden"><span class="sb" data-k="'+k+'" style="display: block; height: 100%; width: '+(S.done&&k<sl?'100%':'0%')+'; background: #FFFFFF"></span></span>'; }
+    if(!S.done) body='<p style="margin: 0; font-family: \'Inter\', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -0.03em">Responde as 5 perguntas que eu monto o story de vocês.</p><p style="margin: 0; font-size: 14px; color: #F8BF52">'+S.n+' de 5</p>';
+    else {
+      var kick=['Retrospectiva 2026','Vocês são','Os destaques','E ainda'][sl], big=['O ano de vocês, contado por mim.',S.ra[0],'',''][sl], foot=['Toque para seguir →','','','Marque seu par. Eu já anotei. 🧶'][sl];
+      var ls=sl===1?[S.ra[1]]:sl===2?S.lines.slice(0,3):sl===3?S.lines.slice(3):[];
+      body='<p style="margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #F8BF52">'+kick+'</p>'+(big?'<p style="margin: 0; font-family: \'Inter\', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.02; letter-spacing: -0.03em">'+esc(big)+'</p>':'')+ls.map(function(t){return '<p style="margin: 0; font-size: 15px; line-height: 1.4; background: rgba(21,21,21,.35); border-radius: 12px; padding: 10px 12px">'+esc(t)+'</p>';}).join('')+(foot?'<p style="margin: 0; font-size: 13px; opacity: .8">'+foot+'</p>':'');
+    }
+    return '<div style="position: absolute; left: 12px; right: 12px; top: 12px; display: flex; gap: 4px; z-index: 2">'+bars+'</div><div style="position: absolute; left: 14px; top: 26px; display: flex; align-items: center; gap: 8px; z-index: 2"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 999px; background: #F8BF52; display: grid; place-items: center; font-size: 14px">🧶</span><span style="font-size: 13px; font-weight: 500">Tric</span><span style="font-size: 12px; opacity: .7">retrospectiva 2026</span></div><div aria-live="polite" style="position: absolute; inset: 0; padding: 78px 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 12px">'+body+'</div>';
+  }
+  function paintStory(){
+    var st=$('story'); st.innerHTML=storyHTML();
+    if(state().done){ var cur=st.querySelector('.sb[data-k="'+sl+'"]'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ cur.style.transition='width 3.1s linear'; cur.style.width='100%'; }); }); }
+  }
+  function draw(){
+    var qs=RQ.map(function(q,qi){
+      return '<div style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 15px; color: #F1F1F1; font-weight: 500">'+(qi+1)+'. '+esc(q[0])+'</p><div style="display: flex; flex-wrap: wrap; gap: 8px">'+q[1].map(function(o,oi){var on=r[qi]===oi;return '<button type="button" class="ro" data-q="'+qi+'" data-o="'+oi+'" aria-pressed="'+on+'" style="all: unset; cursor: pointer; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid '+(on?'#F8BF52':'rgba(241,241,241,.28)')+'; background: '+(on?'#F8BF52':'transparent')+'; color: '+(on?'#151515':'#F1F1F1')+'">'+esc(o[0])+'</button>';}).join('')+'</div></div>';
+    }).join('');
+    root.innerHTML='<div style="display: flex; flex-direction: column; gap: 22px"><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAA859; font-weight: 400">Protótipo · passo 2</p><p style="margin: 0; font-family: \'Inter\', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15">5 perguntas, 20 segundos.</p></div>'+qs+'</div>'
+      +'<div style="display: flex; flex-direction: column; gap: 14px; align-items: center"><div class="story" id="story" role="button" tabindex="0" aria-label="Story da retrospectiva, toque para avançar" style="position: relative; width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; cursor: pointer; color: #F1F1F1; box-shadow: 0 30px 60px rgba(0,0,0,.45)"></div>'
+      +'<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"><button type="button" class="pill" id="rDl" style="all: unset; cursor: pointer; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 999px; background: #F8BF52; color: #151515">Baixar o story</button><button type="button" class="pill" id="rReset" style="all: unset; cursor: pointer; font-size: 14px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(241,241,241,.3); color: #F1F1F1">Refazer</button></div><p style="margin: 0; font-size: 13px; color: #BDB7AF; text-align: center; max-width: 320px">Protótipo feito por mim, com IA, só para mostrar a mecânica. Não é um produto da Tric.</p></div>';
+    paintStory();
+    root.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){r[+b.getAttribute('data-q')]=+b.getAttribute('data-o');sl=0;draw();});});
+    $('rReset').addEventListener('click',function(){r=[-1,-1,-1,-1,-1];sl=0;draw();});
+    $('story').addEventListener('click',function(){ if(state().done){ sl=(sl+1)%4; paintStory(); } });
+    $('rDl').addEventListener('click',function(){ var S=state(); if(!S.done) return; var a=document.createElement('a'); a.href=storyPng(S.ra[0],S.ra[1],S.lines); a.download='retrospectiva-2026.png'; document.body.appendChild(a); a.click(); a.remove(); });
+  }
+  setInterval(function(){ if(state().done && !document.hidden){ sl=(sl+1)%4; paintStory(); } },3200);
+  draw();
+})();
 })();
 </script>
 </body>
